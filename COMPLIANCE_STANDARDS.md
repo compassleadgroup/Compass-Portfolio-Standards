@@ -50,7 +50,7 @@ These are honest, descriptive, and convert well:
 - "Free, no-obligation inspection from a licensed contractor"
 - Specific verifiable claims: "Licensed in [state]," "Carry general liability insurance," "Offer written warranties"
 
-**On a site that sells its leads (the default since 2026-12-29), the lines above that say licensed, insured or matched are only for statements about the trade or the law.** They are never about who will call or who does the visitor's job, because we do not know who that is. Write "an independent local contractor", "a local roofing business" or "a free inspection from a local contractor" instead.
+**On a site that sells its leads (the default since 2026-12-29), the lines above that say licensed, insured, matched or offer written warranties are only for statements about the trade or the law.** They are never about who will call or who does the visitor's job, because we do not know who that is. Write "an independent local contractor", "a local roofing business" or "a free inspection from a local contractor" instead.
 
 ### Style consistency
 
