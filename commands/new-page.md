@@ -35,7 +35,7 @@ If the site's KB page has no review-mining block from the last 90 days, pull the
 ## Build the page with
 
 - House voice from VOICE.md.
-- The header disclosure strip, footer disclaimer, and TCPA consent block, using the exact copy templates from COMPLIANCE_STANDARDS.md.
+- The header disclosure strip, footer disclaimer, and TCPA consent block, using the exact copy templates from COMPLIANCE_STANDARDS.md. Reuse the site's own form component and consent constant, never a second copy. Check which kind of site it is first ("Two kinds of site"): a page on a site that sells its leads says "a local [NICHE] business will reach out", and never says information is not sold or that only one contractor gets the request.
 - Correct schema per SCHEMA_WHITELIST.md: Service and FAQPage where relevant, always matching the visible copy.
 - Self-referencing canonical and trailing slash.
 - Internal linking: link to at least 3 other service pages and 2 to 3 city pages in the body, plus the footer mega-nav.

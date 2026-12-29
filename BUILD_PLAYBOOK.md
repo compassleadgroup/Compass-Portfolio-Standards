@@ -174,14 +174,20 @@ Every item below traces to a defect found on a live portfolio site, which is why
 
 **What the copy may and may not promise**
 
-9. **The routing promise prints under every form submit and in the sitewide CTA band.** One shared config string, not per-page copy: "Your request goes to a [licensed or independent] local [trade] contractor serving [market], not a national lead list." The site controls routing, so this is true pre-tenant and post-tenant.
-10. **Choosing "licensed" or "independent" is a threshold test, not a does-the-state-license-it question.** The test: does EVERY contractor the promise could route to actually hold the license. A state license that attaches only above a dollar threshold fails the test when typical jobs fall below it. Worked cases: Louisiana residential roofing attaches at $7,500 and Mississippi at $10,000, so both print "licensed"; Tennessee contractors attach at $25,000 and North Carolina general contractors at $40,000, above most jobs in those trades, so both print "independent"; a permit or registry with no dollar floor (a septic installer permit, a state radon license) prints "licensed". Where the state licenses nothing in the trade, print "independent". **Where a verified public registry exists, name the registry instead of a license status**, which is stronger and sidesteps the question entirely.
-11. **Never promise contractor behavior.** No response times, no "call answered live", no "same-day estimate", no "contacts you within one business day", until a signed tenant commits to it in writing. The site can promise its own routing; it cannot promise someone else's conduct.
+9. **The routing line prints under every form submit and in the sitewide CTA band.** One shared config string, not per-page copy. Which line depends on the kind of site (COMPLIANCE_STANDARDS.md, "Two kinds of site"):
+   - **A site that sells its leads (the default since 2026-12-29):** "A local [NICHE] business serving [market] will reach out about your project." A site that already says how fast requests go out may keep that as its own sentence, about our sending and never about their calling: "Requests usually go out within about an hour during the day."
+   - **A rented site:** "Your request goes to a [licensed or independent] local [trade] contractor serving [market], not a national lead list."
+
+   The rented line used to be the only one, on the reasoning that the site controls its own routing so it is always true. It is only true on a rented site.
+10. **On a rented site, choosing "licensed" or "independent" is a threshold test, not a does-the-state-license-it question.** A site that sells its leads uses neither word in this line, because we do not know who will call. The test: does EVERY contractor the promise could route to actually hold the license. A state license that attaches only above a dollar threshold fails the test when typical jobs fall below it. Worked cases: Louisiana residential roofing attaches at $7,500 and Mississippi at $10,000, so both print "licensed"; Tennessee contractors attach at $25,000 and North Carolina general contractors at $40,000, above most jobs in those trades, so both print "independent"; a permit or registry with no dollar floor (a septic installer permit, a state radon license) prints "licensed". Where the state licenses nothing in the trade, print "independent". **Where a verified public registry exists, name the registry instead of a license status**, which is stronger and sidesteps the question entirely.
+11. **Never promise contractor behavior.** No response times, no "call answered live", no "same-day estimate", no "contacts you within one business day", until a signed tenant commits to it in writing. The site can promise its own routing; it cannot promise someone else's conduct. The one exception is the line in item 9, which says a local business will reach out and never says when.
 12. **No text-us line** until inbound SMS is confirmed to reach a human who reads it. A printed text ask on a voice-only number swallows homeowners' messages silently.
 
 **Consent and the pages that describe the form**
 
-13. **The consent block names exactly the channels the form collects, and never names text messaging** (operator instruction 2026-08-11, unchanged). The form now collects an email, so the consent names the phone number and the email address, and the opt-out is asking to be removed during any call or replying to any email. No form on any site consents to texts, because the numbers do not send them, and "reply STOP to any text" points at a mechanism that does not exist. Canonical templates: COMPLIANCE_STANDARDS.md. **The field and the consent move in the same commit, in both directions:** consent naming a channel the form does not collect is over-disclosure, and a form collecting a channel the consent does not name is contacting people on a channel they never agreed to. The second is the worse one.
+13. **The consent block sits beside a required checkbox that starts empty, and its exact wording is saved with every lead** in a hidden field named `consent_text`, built from the same constant as the label (operator instruction 2026-12-29). On a site that sells its leads it names the site brand, the lead buyer, and a local [NICHE] business. Templates and the saved-record rules: COMPLIANCE_STANDARDS.md.
+13a. **The consent block names exactly the channels the form collects, and never names text messaging** (operator instruction 2026-08-11, unchanged). The form now collects an email, so the consent names the phone number and the email address, and the opt-out is asking to be removed during any call or replying to any email. No form on any site consents to texts, because the numbers do not send them, and "reply STOP to any text" points at a mechanism that does not exist. Canonical templates: COMPLIANCE_STANDARDS.md. **The field and the consent move in the same commit, in both directions:** consent naming a channel the form does not collect is over-disclosure, and a form collecting a channel the consent does not name is contacting people on a channel they never agreed to. The second is the worse one.
+13b. **Sweep the copy that describes who gets the request.** Changing the consent changes what the rest of the site may say. When a site moves from rented to selling its leads, look for "we do not sell your information" on the privacy page and in the CTA band, "not a national lead list" under the form, "one request, one contractor" in a hero, "we confirm the builder is on the roster" on an about page, and the same claims again in FAQ answers, the FAQ schema, thank-you pages, meta descriptions and `llms.txt`. Search the BUILT site for all of them, not the form component.
 14. **Sweep the copy that describes the fields.** The privacy page's collected-data list and its how-you-hear-back section, any how-it-works step, the form's own lead-in line, any "put it in your message" instruction, and the contact page's meta description all have to match the six fields. Live sites have shipped a privacy policy pointing at a free-text box that no longer existed, and the 2026-09-14 sweep found four separate places on one site still describing a four-field form, including a meta description reading "Four fields, no email". **Grep for the old field count and for "no email" before opening the pull request**, because the form component is the one place this change is obvious and every other place is silent.
 
 **The gate that makes all of it real**
@@ -541,13 +547,11 @@ This website is operated by Compass Camper LLC (Oregon), a licensed marketing an
 - `/terms` page with standard terms of service. Identify Compass Camper LLC as operator.
 - Both pages, plus `/about` and `/contact` where they exist, print the contact email above for privacy and data requests.
 
+- On a site that sells its leads, both pages also carry the exact paragraphs in COMPLIANCE_STANDARDS.md, and neither page may say that information is not sold.
+
 ### TCPA consent block
 
-Every form must include a TCPA consent checkbox or text block:
-
-```
-By clicking Submit, I authorize Compass Camper LLC and its partner contractors to contact me by phone or email at the number and address I provided, including by automated means, regardless of any do-not-call list status. Message and data rates may apply. This consent is not a condition of purchase.
-```
+Every form carries a consent checkbox, required and not pre-checked, with the exact wording saved in a hidden `consent_text` field. The templates live in COMPLIANCE_STANDARDS.md, "Form privacy/consent block", and nowhere else. (An older template printed here until 2026-12-29 named Compass Camper LLC "and its partner contractors". It matched neither the standard nor any live site, so it is gone.)
 
 ### Forbidden
 
@@ -660,7 +664,8 @@ Before pushing a site live, verify every item:
 - [ ] Privacy and Terms pages live
 - [ ] Contact email is compassleadgroup@gmail.com everywhere it appears, checked on the BUILT HTML with a grep for `@` across `dist`. Any address at the site's own domain is a fail (Section 11)
 - [ ] No `sms:` link and no texting invitation anywhere, checked on the BUILT HTML: `grep -r "sms:" dist` returns nothing (SECTION 2A item 8a)
-- [ ] TCPA consent on every form
+- [ ] TCPA consent on every form: required checkbox, not pre-checked, exact wording saved in `consent_text`
+- [ ] Nothing on the built site contradicts the consent (SECTION 2A item 13b)
 - [ ] Real LLC copyright in footer
 - [ ] No reused license numbers from other sites
 
@@ -711,6 +716,7 @@ Before pushing a site live, verify every item:
 
 Once a tenant contractor is signed, layer in these changes (do NOT do these in pre-tenant mode):
 
+- First, move the site from selling its leads to rented, in one commit: consent, saved wording, routing line, /privacy, /terms, /about and how-we-make-money (TENANT_ACTIVATION.md, "Take the lead buyer off the site").
 - Swap branded phone number to tenant-routed CallRail tracking number.
 - Display tenant's real contractor license number with the disclosure: "Work performed by {Tenant Business Name}, License #{number}, fully insured and bonded."
 - Add tenant's real GBP review embed (if tenant has 10+ reviews on their GBP).

@@ -41,6 +41,19 @@ Note, 2026-08-22: this line used to model "the contractor we connect you with", 
 - [ ] fabricated certifications, awards, or BBB ratings
 - [ ] jobs-completed or customers-served counters
 
+## Promises about a homeowner's request (banned on a site that sells its leads)
+
+Added 2026-12-29. True on a rented site, false on one that sells its leads. Which is which: COMPLIANCE_STANDARDS.md, "Two kinds of site".
+
+- [ ] we do not sell your information (or details, request, name, number), to anyone or to "data brokers"
+- [ ] not a national lead list, not a call list, not a lead broker
+- [ ] one request, one contractor; one contractor, not five; you will not be called by several companies
+- [ ] your request goes straight to, or directly to, a contractor
+- [ ] we check, confirm, choose or set requirements for the contractor who calls
+- [ ] contractor license numbers are available on request (drop it from the footer, keep the rest)
+
+Correct framing: "A local [NICHE] business will reach out about your project."
+
 ## Formatting (banned)
 
 - [ ] em dash character (U+2014), anywhere, including alt text and code comments
