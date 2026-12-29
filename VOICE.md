@@ -88,9 +88,11 @@ Banned in marketing copy: page body text, FAQ answers, hero paragraphs, cost and
 
 Allowed and unchanged: the header disclosure strip, the footer entity disclaimer, `/about/`, `/terms/`, `/privacy/`, `/disclosure/`, `/how-we-make-money/`, `/how-it-works/`, and JSON-LD schema. The TCPA consent block names the site brand instead, per the same-day forms ruling in CHANGELOG.md. Those satisfy every disclosure obligation in COMPLIANCE_STANDARDS.md, which is exactly why the sales copy does not have to repeat them.
 
+**The same rule covers the lead buyer (2026-12-29).** On a site that sells its leads, "OnCore Leads" appears in the consent block, `/privacy/`, `/terms/` and `/how-we-make-money/` or `/disclosure/`, and nowhere else. A homeowner reads "a local metal roofing business will reach out about your project" everywhere else.
+
 | Instead of | Write |
 |---|---|
-| "Calls and form submissions reach Compass Camper LLC directly. We read the request and pass it to a licensed local contractor, usually within about an hour during the day." | "Your request goes to a licensed local contractor, usually within about an hour during the day." |
+| "Calls and form submissions reach Compass Camper LLC directly. We read the request and pass it to a licensed local contractor, usually within about an hour during the day." | On a rented site: "Your request goes to a licensed local contractor, usually within about an hour during the day." On a site that sells its leads: "A local [NICHE] business will reach out about your project." |
 | "Only the contractor who walks your site can price it. Compass Camper LLC does not perform roofing work and does not quote it." | "Only the contractor who walks your site can price it." |
 | "[Brand] is a free referral service operated by Compass Camper LLC, doing business as Compass Lead Group." | "[Brand] is a free referral service." |
 

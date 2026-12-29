@@ -23,11 +23,26 @@ The site can now reflect these new truths. But it remains a marketing service op
 - Header disclosure strip ("not a licensed contractor")
 - Footer legal disclaimer
 - Compass Camper LLC as the operating entity
-- TCPA consent language on forms
-- Privacy and Terms pages
+- A TCPA consent checkbox on every form, with its exact wording saved with each lead (who it names changes, see the next section)
+- Privacy and Terms pages (what they say about sharing changes, see the next section)
 - Schema entity (ProfessionalService, not contractor category)
 
 **What changes when a tenant is signed:** Body copy, trust signals, reviews, schema enhancements, and the "About" page details.
+
+---
+
+## Take the Lead Buyer Off the Site (first, and in one commit)
+
+Added 2026-12-29. A site with no tenant sells its leads by default, so its form, privacy page and terms name a lead buyer, OnCore Leads. A tenant is paying to be the only one who gets the requests, so all of it comes off before the first lead goes to them:
+
+- [ ] Leads from this site no longer go to the lead buyer. Check the actual delivery, not only the wording
+- [ ] Consent block back to the rented-site template, naming the site brand and a [SERVICE] contractor. The hidden `consent_text` field follows, because both come from one constant
+- [ ] Routing line back to the rented-site version (BUILD_PLAYBOOK.md SECTION 2A, item 9)
+- [ ] /privacy, /terms, /about and the how-we-make-money page: the lead-buyer paragraphs come off
+- [ ] Search the built site for the lead buyer's name. Zero hits
+- [ ] One test lead read back from the database with the new wording on it
+
+Leads collected before the switch stay under the wording they agreed to. Do not hand the tenant an old lead that was already sold.
 
 ---
 
@@ -303,8 +318,8 @@ If the tenant has been featured in local news, blogs, or industry publications, 
 Regardless of how many tenants are signed or how successful the site becomes, these elements stay forever:
 
 1. **Compass Camper LLC operating entity disclosure** in header strip and footer
-2. **TCPA consent language** on every form
-3. **Privacy and Terms pages** with required disclosures
+2. **A TCPA consent checkbox** on every form, with its exact wording saved with each lead. The parties it names change with the kind of site
+3. **Privacy and Terms pages** with required disclosures. What they say about sharing changes with the kind of site
 4. **Schema entity type** for Compass Camper LLC stays as ProfessionalService (not contractor)
 5. **No fake reviews or invented testimonials** — only real, verifiable customer content
 6. **No fake tenure claims** — Compass Camper LLC's actual operating history
@@ -322,6 +337,7 @@ If the tenant partnership ends (contract expires, dispute, tenant goes out of bu
 4. Remove tenant-specific testimonials and reviews from on-site display (though they can stay on the tenant's own GBP/Google reviews)
 5. Update the header disclosure strip back to plural "licensed contractors" language
 6. Pause any lead generation until a new tenant is signed OR have a documented process for honest handling of incoming leads (referral to a third party, honest "we're between partners" notice, etc.)
+7. To go back to selling the site's leads, put the lead-buyer wording back first: consent, routing line, /privacy, /terms, /about and how-we-make-money, in one commit (COMPLIANCE_STANDARDS.md, "Two kinds of site"). A lead collected under the tenant's wording cannot be sold, because that homeowner never agreed to it
 
 **Do not leave outdated tenant claims on the site after the partnership ends.** That becomes false advertising.
 
@@ -343,6 +359,7 @@ Use this checklist when activating a new tenant relationship.
 - [ ] TrustedForm/Jornaya integrated and tested
 
 ### Site copy updates
+- [ ] Lead buyer taken off the site ("Take the Lead Buyer Off the Site", above)
 - [ ] Header disclosure strip updated with tenant name
 - [ ] Footer tagline updated
 - [ ] Homepage hero sub-headline updated

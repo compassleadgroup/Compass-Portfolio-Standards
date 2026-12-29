@@ -438,6 +438,58 @@ const REQUIRED = [
     msg: "No link to /terms found." },
 ];
 
+// ---- Sites that sell their leads -----------------------------------------------------
+// Operator decision 2026-12-29. A site whose form names a lead buyer sells its leads, so
+// sentences that are true on a rented site are false there. These rules switch on only
+// when the buyer's name appears in the scanned source, so a rented site never meets them.
+// They read the whole file rather than one line at a time, because the formatter wraps
+// these sentences across lines. COMPLIANCE_STANDARDS.md, "What a site that sells its
+// leads may not say". Changing buyer means changing LEAD_BUYER here and the templates there.
+const LEAD_BUYER = /\bOnCore\s+Leads\b/;
+const NOT = "(?:do(?:es)?\\s+not|don't|doesn't|will\\s+not|won't|never)";
+const COMPANY = "(?:contractors?|builders?|installers?|professionals?|pros?|specialists?|compan(?:y|ies)|businesses|callers)";
+const GAP = "[^.!?<>{}]";   // stay inside one sentence and out of the markup
+const SALE_RULES = [
+  { id: "sale-denied",
+    re: new RegExp(
+      `\\b${NOT}\\s+(?:\\w+\\s+){0,3}?(?:re)?sell\\b${GAP}{0,40}\\b(?:information|data|details|requests?|inquir(?:y|ies)|names?|numbers?|leads?)\\b` +
+      `|\\b${NOT}\\s+(?:\\w+\\s+){0,3}?(?:re)?sell\\s+(?:it|them)\\s+to\\b` +
+      `|\\b(?:information|data|details|requests?|inquir(?:y|ies)|names?|numbers?|it|they)\\b[^.!?<>{}()]{0,30}\\b(?:not|never)\\s+(?:be\\s+)?(?:re)?sold\\b` +
+      `|\\bnot\\s+(?:re)?sold\\s+to\\b|\\bnothing\\s+is\\s+(?:re)?sold\\b|\\bno\\s+selling\\b${GAP}{0,30}\\b(?:data|information|details)\\b` +
+      `|\\b${NOT}\\s+share\\s+(?:it|them|(?:your|this|that|any|personal)\\s+(?:\\w+\\s+){0,2}?(?:information|data|details|request))\\s+(?:beyond|with\\s+(?:any|anyone|data|other|third|unrelated|parties|advertisers))\\b`, "gi"),
+    msg: "Says information is not sold or shared, on a site that names a lead buyer. That is false. Delete it; /privacy carries the sharing paragraph instead." },
+  { id: "lead-list-denied",
+    re: new RegExp(`\\b(?:not|never|no|nor)\\s+(?:\\w+\\s+){0,6}?(?:lead|call|calling|marketing)\\s+(?:lists?|exchanges?|brokers?|auctions?|marketplaces?)\\b`, "gi"),
+    msg: "Says the request does not go to a lead or call list, on a site that names a lead buyer. That is false. Say 'A local [NICHE] business will reach out about your project.'" },
+  { id: "one-company-promise",
+    re: new RegExp(
+      `\\bone\\s+(?:request|inquiry|form)\\b,?\\s+(?:and\\s+)?(?:goes\\s+to\\s+|reaches\\s+)?one\\s+(?:\\w+[\\s-]+){0,4}?${COMPANY}\\b` +
+      `|\\bone\\s+(?:\\w+[\\s-]+){0,4}?${COMPANY}\\b${GAP}{0,30}?,?\\s+(?:and\\s+)?(?:(?:not|never)\\s+(?:to\\s+)?(?:a\\s+)?(?:list|pool|several|multiple|three|four|five|six|ten)|rather\\s+than\\s+(?:several|multiple|a\\s+list))\\b` +
+      `|\\b(?:not|never)\\s+(?:\\w+\\s+){0,4}?(?:to\\s+|by\\s+)?(?:several|multiple|three|four|five|six|ten|more\\s+than\\s+one)\\s+(?:\\w+\\s+){0,2}?${COMPANY}\\b` +
+      `|\\b(?:bidding|calling)\\s+pool\\b`, "gi"),
+    msg: "Promises only one company gets the request, on a site that names a lead buyer. We do not control that. Say 'A local [NICHE] business will reach out about your project.'" },
+  { id: "straight-to-contractor",
+    re: new RegExp(`\\b(?:requests?|details|information|inquir(?:y|ies)|form|name|it)\\s+(?:is\\s+|gets\\s+)?(?:goes|going|sent|routed|reaches)\\s+(?:straight|directly|right)\\s+(?:to\\s+)?(?:a|an|one|your|the)\\b${GAP}{0,80}?\\b${COMPANY}\\b`, "gi"),
+    msg: "Says the request goes straight to a contractor, on a site that names a lead buyer. Say 'A local [NICHE] business will reach out about your project.'" },
+  { id: "license-numbers-offered",
+    re: /\blicense\s+numbers\s+(?:are\s+)?available\s+(?:up)?on\s+request\b/gi,
+    msg: "Offers contractor license numbers, on a site that names a lead buyer. We do not know who will call, so we have none to give. Drop the sentence and keep the rest of the footer." },
+];
+// Presence, over the whole scanned set. Hard fail: a site that names a buyer and lacks any
+// of these is collecting a consent it cannot prove or a sale it does not disclose.
+const SALE_REQUIRED = [
+  { id: "req-consent-text", re: /name=["'{\s]*consent_text\b/,
+    msg: "No hidden consent_text field. Every submission must save the exact wording the homeowner agreed to." },
+  { id: "req-consent-request", re: /expressly request and consent to marketing calls/i,
+    msg: "Consent does not use the lead-buyer template ('I expressly request and consent to marketing calls ...')." },
+  { id: "req-consent-obligate", re: /does not obligate me to purchase/i,
+    msg: "Consent is missing 'does not obligate me to purchase anything'." },
+  { id: "req-sale-privacy", re: /or sell it to OnCore Leads/i,
+    msg: "/privacy is missing the sharing and selling paragraph." },
+  { id: "req-sale-terms", re: /we may share it with or sell it to OnCore Leads/i,
+    msg: "/terms is missing the lead-buyer paragraph." },
+];
+
 // ---- Arg parsing ---------------------------------------------------------------------
 
 const args = process.argv.slice(2);
@@ -517,6 +569,9 @@ const TODAY = Date.parse(new Date().toISOString().slice(0, 10) + "T00:00:00Z");
 
 const findings = [];      // { severity, file, line, id, text, msg }
 const requiredHits = new Set();
+const saleHits = new Set();
+const saleFindings = [];  // reported only if some file names a lead buyer
+let sellsLeads = false;
 
 for (const file of files) {
   let content;
@@ -539,6 +594,20 @@ for (const file of files) {
   // by the 2026-08-22 Minnesota radon dossier.
   const flattened = content.replace(/\s+/g, " ");
   for (const req of REQUIRED) if (req.re.test(flattened)) requiredHits.add(req.id);
+
+  // Sites that sell their leads. Collected for every file, used only if the site does.
+  if (LEAD_BUYER.test(flattened)) sellsLeads = true;
+  for (const req of SALE_REQUIRED) if (req.re.test(flattened)) saleHits.add(req.id);
+  for (const rule of SALE_RULES) {
+    for (const m of content.matchAll(rule.re)) {
+      const line = content.slice(0, m.index).split("\n").length;
+      const source = lines[line - 1] || "";
+      if (source.includes(IGNORE_LINE)) continue;
+      if (ignorePhrases.some((p) => p && source.toLowerCase().includes(p))) continue;
+      saleFindings.push({ severity: "fail", file, line, id: rule.id,
+        text: m[0].replace(/\s+/g, " ").trim().slice(0, 80), msg: rule.msg });
+    }
+  }
 
   // Per-line rules
   lines.forEach((line, idx) => {
@@ -606,7 +675,10 @@ const missing = REQUIRED.filter((r) => !requiredHits.has(r.id)).map((r) => ({
   text: "",
   msg: r.msg,
 }));
-const all = findings.concat(missing);
+const saleMissing = SALE_REQUIRED.filter((r) => !saleHits.has(r.id)).map((r) => ({
+  severity: "fail", file: "(repo)", line: 0, id: r.id, text: "", msg: r.msg,
+}));
+const all = findings.concat(missing, sellsLeads ? saleFindings.concat(saleMissing) : []);
 
 // ---- Report --------------------------------------------------------------------------
 

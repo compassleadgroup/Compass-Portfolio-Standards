@@ -111,6 +111,8 @@ A site may move the load-bearing disclosure from the header strip to the point o
 
 This MUST appear on every page. Same wording across the site.
 
+**A site that sells its leads leaves off the last sentence** (added 2026-12-29). We do not know which business will call, so we have no license number to hand over. Everything else in the template stays, above all the phrase "is not a licensed contractor".
+
 ### Both disclosure blocks carry data-nosnippet (added 2026-07-31)
 
 Put `data-nosnippet` on the element wrapping the header disclosure strip and on the element wrapping the footer disclaimer. A site using the 2026-08-07 editorial-content exception has no header strip, so this applies to the footer disclaimer alone.
@@ -131,29 +133,76 @@ Google honors the attribute on `div`, `section`, and `span`. It is NOT honored o
 
 **Related copy rule.** A page's meta description leads with the service and the local specifics, not with the business model. "Free matching with independent licensed contractors for ...", "Get matched with a licensed ...", and "Connect with a licensed ..." are weak openers: the first thing a searcher reads should be the work they came for. Allowed language still governs the wording, and no description may claim or imply that Compass Camper LLC performs the work. Business-model pages (`/about/`, `/terms/`, `/privacy/`, `/how-we-make-money/`) are the exception and should describe the business model, because that is their subject.
 
+### Two kinds of site: one that sells its leads, and one that is rented (operator decision 2026-12-29)
+
+Which kind a site is decides its consent wording, its legal pages, and what it may promise about a homeowner's request.
+
+| | A site that sells its leads (the default) | A rented site |
+|---|---|---|
+| Who gets the request | A lead buyer, now OnCore Leads, which may pass it to a local business. Or a local contractor directly | One contractor with a signed agreement or an agreed trial that names the site |
+| Consent names | The site brand, OnCore Leads, and "a local [NICHE] business" | The site brand and "a [SERVICE] contractor" |
+| Under the form | "A local [NICHE] business will reach out about your project" | "Your request goes to a [licensed or independent] local [trade] contractor" |
+| May say information is not sold | Never | Yes, while it is true |
+
+**A site is one or the other, everywhere on the site, in one commit.** A site whose form names a lead buyer while its privacy page says nothing is sold is making a false statement, and so is the reverse. Moving a site from one kind to the other means changing the consent, the saved wording, the routing line, `/privacy`, `/terms`, `/about` and the how-we-make-money page together. Which sites are rented is recorded in the site pages of compass-kb, not here.
+
+**The lead buyer's name appears in the consent block, `/privacy`, `/terms` and the how-we-make-money or disclosure page, and nowhere else.** Everywhere else, including the FAQ, the line under the form and the thank-you page, the wording is "a local [NICHE] business". `[NICHE]` is the site's own niche in plain words: metal roofing, septic, radon mitigation, water treatment.
+
 ### Form privacy/consent block (every form on the site)
 
 Above every submit button. Not pre-checked. Not in popup. Not in fine print.
 
+**The consent sits beside a real checkbox.** It is required, it is never pre-checked, and its label is the consent wording itself at 14px or larger, in a color that measures 4.5:1 or better on its background. A sentence above the button with no box does not record that anybody agreed to it.
+
 **The consent block names only the channels the form actually collects.** The standard lead form is six fields and collects an email address (BUILD_PLAYBOOK.md SECTION 2A, operator instruction 2026-09-14), so the six-field template below is the default. Narrowing consent to the channels collected is always safe; widening it is never safe. Never promise contact by a channel the form does not capture, and never collect a channel the consent does not name. **Those two failures are the same defect seen from opposite sides, and both are live defects: a form that collects an email under a phone-only consent is contacting people on a channel they did not agree to.** Change the field and the consent in one commit, never in two.
 
-**TCPA consent copy template, six-field form (the default; collects phone and email):**
+**TCPA consent copy template, a site that sells its leads (the default; six-field form, collects phone and email):**
+> "By checking this box and submitting this form, I expressly request and consent to marketing calls and emails about [SERVICE] services from [SITE_BRAND], OnCore Leads, and a local [NICHE] business at the phone number and email address I provided, including autodialed calls and calls with an artificial or prerecorded voice. I agree that my information may be shared with them. Consent is not a condition of any purchase and does not obligate me to purchase anything. Message and data rates may apply. I may opt out at any time by asking to be removed during any call or by replying to any email. See our Privacy Policy."
+
+Every part of that sentence is there for a reason, so do not trim it: who may call, that the calls are marketing, that they may be autodialed or use an artificial or prerecorded voice, that the information is shared, that agreeing is not a condition of buying, and how to stop. A form that genuinely has no email field drops "and emails", "and email address" and "or by replying to any email", and nothing else.
+
+**TCPA consent copy template, a rented site, six-field form (collects phone and email):**
 > "By submitting this form, I agree that [SITE_BRAND] and a [SERVICE] contractor may contact me at the phone number and email address I provided, including by automated phone calls and prerecorded messages, regarding [SERVICE] services. Consent is not a condition of any purchase. Message and data rates may apply. I may opt out at any time by asking to be removed during any call or by replying to any email. See our Privacy Policy."
 
-**TCPA consent copy template, fallback, only for a form that genuinely collects no email address:**
+**TCPA consent copy template, a rented site, fallback, only for a form that genuinely collects no email address:**
 > "By submitting this form, I agree that [SITE_BRAND] and a [SERVICE] contractor may contact me at the phone number I provided, including by automated phone calls and prerecorded messages, regarding [SERVICE] services. Consent is not a condition of any purchase. Message and data rates may apply. I may opt out at any time by asking to be removed during any call. See our Privacy Policy."
 
 **No consent template names text messaging, and no site may add it back (operator instruction 2026-08-11, unchanged by the 2026-09-14 field change).** The portfolio's published numbers do not send or receive texts, so consenting to a channel nobody uses is a claim the business cannot support, and the "reply STOP to any text" opt-out pointed at a mechanism that does not exist. Both came out of every template and every site on 2026-08-11. The opt-out is asking to be removed during any call, plus replying to any email now that every form collects one. **Adding email back does not reopen texting:** email is a channel the form captures and the business actually uses, texting is neither.
 
 **What this costs, recorded rather than hidden.** Consent covers calls and email, so neither the site operator nor the contractor receiving a lead may text the homeowner. A contractor who texts a lead is outside the consent this site obtained. If that becomes a problem in practice, the fix is an operator decision to restore the channel in these templates and re-sweep the portfolio, not a per-site edit.
 
-**The consent block names the site brand, not the operating entity (operator instruction 2026-08-23).** `[SITE_BRAND]` is the site's own name, exactly as it appears in the header logo and the footer, for example "Cabin Country Septic". Compass Camper LLC is not named in the consent block. It is still named on the same page in the header disclosure strip and the footer entity disclaimer, and in full on /about, /privacy and /terms, so the operating entity remains disclosed to any homeowner who submits the form. What changed is that the sentence a homeowner reads at the moment of consent uses the brand they came to the site for. Nothing else about the consent changes: the parties are the same two (the site and the matched contractor), the channels are the same (phone calls only), and the opt-out is the same.
+**The consent block names the site brand, not the operating entity (operator instruction 2026-08-23).** `[SITE_BRAND]` is the site's own name, exactly as it appears in the header logo and the footer, for example "Cabin Country Septic". Compass Camper LLC is not named in the consent block. It is still named on the same page in the header disclosure strip and the footer entity disclaimer, and in full on /about, /privacy and /terms, so the operating entity remains disclosed to any homeowner who submits the form. What changed is that the sentence a homeowner reads at the moment of consent uses the brand they came to the site for. Nothing else about the consent changes: the parties are the same two (the site and the matched contractor), the channels are the same (phone calls only), and the opt-out is the same. (Updated 2026-12-29: that is now the rented-site wording. A site that sells its leads names a third party, the lead buyer.)
 
 Whichever template a site uses, the /privacy collected-data list must match the fields the form actually has. Added 2026-08-03: the single-template version of this rule promised email contact on every four-field form in the portfolio, which is over-disclosure rather than a violation, but it is a claim the form cannot support and it is corrected here centrally rather than patched per site.
 
 **Closed 2026-09-14.** That mismatch is gone in the other direction: every form now collects an email, so the email template is the correct one everywhere and the fallback exists only for a form that genuinely has no email field. The lesson the 2026-08-03 note recorded still holds and is the reason the rule above is now stated in both directions: whichever way the field and the consent drift apart, they are fixed in one commit, centrally.
 
 "Privacy Policy" must be a real link to /privacy.
+
+### The saved consent record (every form, operator instruction 2026-12-29)
+
+**Every submission saves the exact consent wording the homeowner agreed to**, next to the date and time, the IP address and the browser. The wording changes over time, so a checked box alone does not prove what was on the screen that day.
+
+1. The form carries a hidden field named exactly `consent_text`, holding the full wording word for word, including "See our Privacy Policy."
+2. **The visible label and the hidden field are built from one shared constant.** Two copies drift, and a record that does not match the screen is worse than no record. Change the constant and both move.
+3. The name is exact because the lead alert, the dashboard and the tenant emails already know to leave that field out of what a person reads. Any other name prints a paragraph of legal text into every lead.
+4. The checkbox keeps the field name it already has. Renaming a live field can change where the lead database files it.
+5. An endpoint that shortens long values must not shorten this one.
+6. Records are kept at least five years and can be looked up by phone number, email or date. When the wording changes, keep a dated picture of the form as it looked.
+7. Before a wording change is called done, one test submission is read back out of the database and compared with the page, character for character.
+
+### What a site that sells its leads may not say
+
+Each of these is fine on a rented site and false on one that sells its leads:
+
+- **That information is not sold or shared**, in any form: "we do not sell your information", "nothing is sold", "not sold to data brokers", "we do not share it beyond the contractor".
+- **That it is not a lead list**: "not a national lead list", "never a call list", "not a lead broker".
+- **That only one company gets it**: "one request, one contractor", "one contractor, not five", "you will not be called by several companies".
+- **That it goes "straight to" or "directly to" a contractor**, or that a licensed or certified contractor is the one who will call. Say "a local [NICHE] business will reach out about your project."
+- **That we check, confirm, choose or set requirements for whoever calls**: "we confirm the builder is on the roster", "every contractor we work with carries insurance". Turn the list into what a homeowner should ask any contractor for. That advice is true no matter who calls.
+- **That contractor license numbers are available on request.** See the footer template.
+
+General copy about who does the work ("a licensed contractor prices the job on site") is unchanged and still allowed. `ci/compliance-check.mjs` fails the build on all of these except the "we check" one, which needs a reader, once a site names a lead buyer.
 
 **Retired 2026-08-23: the separate data-sharing disclosure above the form.** Until this date the standard also required a sentence above every form reading "When you submit this form, your information is shared with a licensed [SERVICE] contractor for the purpose of scheduling your free [inspection/quote/assessment]." That sentence is retired portfolio-wide by operator instruction, and no site may add it back. The reason is redundancy, not a change of posture: every page already carries the header disclosure strip and the footer entity disclaimer, /about states the business model outright, /privacy lists contractors as a party the data goes to, and the TCPA consent block directly above the submit button already names the contractor as a party who may call. The homeowner is told, on the same screen and in the same eyeline, before they submit.
 
@@ -165,9 +214,11 @@ Every Compass Camper LLC site's About page must include:
 
 1. **Operating entity disclosure:** "[SITE_BRAND] is operated by Compass Camper LLC, an Oregon-registered marketing company. We are not a [SERVICE] contractor and do not perform [SERVICE] work."
 
-2. **Business model explanation:** "We operate this website to connect [CITY]-area homeowners with licensed, insured [SERVICE] contractors. When you submit an inspection request, your information is forwarded to a licensed local contractor who can schedule your free [inspection/quote]."
+2. **Business model explanation.**
+   - A site that sells its leads: "We operate this website to help [CITY]-area homeowners find [SERVICE] contractors. When you send a request, a local [NICHE] business will reach out about your project. We are paid by the company that receives the request. You pay us nothing."
+   - A rented site: "We operate this website to connect [CITY]-area homeowners with licensed, insured [SERVICE] contractors. When you submit an inspection request, your information is forwarded to a licensed local contractor who can schedule your free [inspection/quote]."
 
-3. **Contractor requirements (objective criteria only):**
+3. **Contractor requirements (objective criteria only).** On a rented site these are what the contractor meets. On a site that sells its leads, print the same list as what to ask any contractor for, never as something we require or check:
    - Hold current [state] contractor licensing where required
    - Carry current general liability insurance
    - Offer written workmanship warranties on completed work
@@ -268,11 +319,21 @@ Every site needs a Privacy Policy at /privacy that includes:
 
 1. **Operating entity disclosure:** Compass Camper LLC (Oregon)
 2. **What data is collected:** Names, phone numbers, email addresses, property addresses, IP addresses, page-visit data
-3. **How data is used:** To match homeowners with licensed contractors, to follow up on inquiries, to improve the service
-4. **Who data is shared with:** Licensed local contractors who can fulfill the inspection request, third-party service providers (Cloudflare for hosting, Call Rail for call tracking, etc.)
+3. **How data is used:** To match homeowners with licensed contractors, to follow up on inquiries, to improve the service. On a site that sells its leads, also: to share or sell the request, and to let whoever receives it market to the homeowner
+4. **Who data is shared with:** Licensed local contractors who can fulfill the inspection request, third-party service providers (Cloudflare for hosting, Call Rail for call tracking, etc.), and on a site that sells its leads, the lead buyer by name
 5. **Data retention:** Reasonable retention period, typically 5+ years for TCPA defensibility on consent records
 6. **User rights:** Right to opt out, right to request data deletion (CCPA/CPRA if applicable), right to access their data
 7. **Contact info for privacy requests:** A real email address that's monitored
+
+**A site that sells its leads carries these three paragraphs word for word**, each under a heading that fits the page. Every line on the page that says the opposite comes off in the same commit, including the page's meta description.
+
+> **Sharing and selling:** "We may share any information this site collects with OnCore Leads, or sell it to OnCore Leads. OnCore Leads buys requests like yours and may pass them to its clients, such as a local [NICHE] business. We may also send your request directly to a local [NICHE] contractor. Each of them may use your information to contact you and to market [SERVICE] services to you, and may pay us for it. You pay us nothing."
+
+> **Records:** "When you send the form, we save your request, the consent wording you agreed to, the date and time, your IP address, and your browser type. We keep that record for at least five years so we can show what you agreed to."
+
+> **Choices:** "You can ask us at any time to stop contacting you, to stop selling or sharing your information, to send you a copy of it, to correct it, or to delete it. Email compassleadgroup@gmail.com, or ask to be removed during any call. We will also pass your request on to OnCore Leads and to any business we sent your information to. We will not treat you differently for asking. We may keep the consent record for the five years described above."
+
+**The choices paragraph is a promise the operator has to keep.** When somebody opts out, take them off our own lists and tell the lead buyer the same day.
 
 **Sensitive areas:**
 - If targeting California residents, CCPA/CPRA disclosures required
@@ -292,6 +353,14 @@ Every site needs a Terms of Service at /terms that includes:
 5. **No warranty:** The site doesn't warrant the work performed by any contractor
 6. **Dispute resolution clause:** Optional arbitration clause, otherwise governed by Oregon courts
 7. **Limitation of liability:** Reasonable cap on damages, typically the value of the lead or a nominal amount
+
+**A site that sells its leads also carries this paragraph word for word:**
+
+> "When you send a request, we may share it with or sell it to OnCore Leads, which may pass it to its clients, such as a local [NICHE] business, or we may send it directly to a local [NICHE] contractor. We do not check, endorse, or supervise the business that contacts you, and we do not promise that one is available for every request. Any agreement for work is between you and the business you hire. You must be 18 or older to send a request."
+
+**A how-we-make-money or disclosure page, where a site has one, carries this:**
+
+> "We are paid by the company that receives your request. That may be OnCore Leads, which buys requests and may pass yours to its clients, such as a local [NICHE] business, or a local [NICHE] contractor we send it to directly. You pay us nothing."
 
 ---
 
@@ -494,7 +563,11 @@ Use this checklist before launching any new site. Every item must pass before th
 - [ ] Any figure published under the verified-figure exception has a dated operator approval naming the program, was read at the administering body's own page, shows its verification date to the reader, sits in one owner file, carries a complete `compass-approved-figures` block, and was verified within 180 days
 
 **Forms:**
-- [ ] TCPA consent language above submit button, not pre-checked, naming the site brand and not Compass Camper LLC
+- [ ] The site is one kind everywhere: it sells its leads, or it is rented. Consent, routing line, /privacy, /terms, /about and how-we-make-money all agree
+- [ ] TCPA consent language above submit button, naming the site brand and not Compass Camper LLC, in the template for that kind of site
+- [ ] A real consent checkbox: required, not pre-checked, label 14px or larger at 4.5:1 or better
+- [ ] Hidden `consent_text` field, built from the same constant as the label, matching it word for word
+- [ ] One test submission read back from the lead database with the exact wording on it
 - [ ] Privacy Policy link in consent block is a real link
 - [ ] TODO comment for TrustedForm/Jornaya integration before paid traffic
 
@@ -509,12 +582,13 @@ Use this checklist before launching any new site. Every item must pass before th
 **Legal pages:**
 - [ ] /privacy exists with required disclosures
 - [ ] /terms exists with required clauses
+- [ ] On a site that sells its leads: the three privacy paragraphs and the terms paragraph are there word for word, and nothing on the site says information is not sold, that it is not a lead list, or that only one company gets the request
 - [ ] Both link from footer on every page
 
 **Off-site:**
 - [ ] Call answering script documented
 - [ ] Phone number forwards to a person who can identify the business correctly
-- [ ] Operator has a plan for what to do with leads BEFORE a tenant is signed (typically: respond honestly, set expectations, hold lead until tenant exists, or forward to a free Tulsa-area contractor as a goodwill referral)
+- [ ] Operator has a plan for what to do with leads BEFORE a tenant is signed (typically: sell to the lead buyer named in the consent, respond honestly, set expectations, hold lead until tenant exists, or forward to a free Tulsa-area contractor as a goodwill referral)
 
 ### Insurance (before paid traffic OR tenant signing)
 

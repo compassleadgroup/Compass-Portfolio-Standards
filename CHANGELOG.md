@@ -2,6 +2,28 @@
 
 Every standards change, dated. Newest first.
 
+## 2026-12-29 (forms and legal pages): sites sell their leads by default, and every lead saves its consent wording
+
+Operator instruction: "lets just put the buyer as either oncore leads, or be vague and say a local business (specific niche of the site) would reach out... Update the compliance rules and forms, privacy pages and saved records."
+
+**The rule.** A site now sells its leads or it is rented, and the two have different wording everywhere: consent, line under the form, `/privacy`, `/terms`, `/about` and the how-we-make-money page. Selling is the default. Rented means a contractor has a signed agreement or an agreed trial for that site. COMPLIANCE_STANDARDS.md, "Two kinds of site".
+
+**The consent names the site brand, OnCore Leads, and a local business in the site's niche.** It asks for marketing calls and emails, says the calls may be autodialed or use an artificial or prerecorded voice, says the information is shared, and says agreeing is not a condition of buying. The older template naming one contractor stays, for rented sites only. Texting is still not in any template.
+
+**The consent is a real checkbox now**, required and never pre-checked. Six forms had only a sentence above the button.
+
+**The exact wording is saved with every lead** in a hidden `consent_text` field built from the same constant as the label, next to the time, IP address and browser that were already saved. Until now a lead recorded that a box was checked, not what it said.
+
+**What a site that sells its leads may no longer say:** that information is not sold or shared, that it is not a lead list, that only one contractor gets the request, that it goes straight to a contractor, that we check or choose who calls, or that contractor license numbers are available on request (the last sentence of the old footer template). The line under the form becomes "A local [NICHE] business will reach out about your project."
+
+**The lead buyer's name stays on four surfaces:** the consent, `/privacy`, `/terms` and the how-we-make-money or disclosure page. A buyer of home services reading any other page sees "a local [NICHE] business".
+
+**What it costs, recorded rather than hidden.** "Goes straight to a licensed local contractor, not a national lead list" was a conversion line, and it is gone from the sites that sell. A consent that names a category of business rather than each company is also weaker than one that names every caller. If a buyer needs its own name or its own wording in the box, that is a change to the template here and a sweep, never a per-site edit.
+
+**Renting a site back** now starts with taking the lead buyer off it, in one commit (TENANT_ACTIVATION.md, "Take the Lead Buyer Off the Site").
+
+**Enforcement.** `ci/compliance-check.mjs` gains ten hard-fail rules that switch on only when a site's source names the lead buyer: five for the claims above and five for the hidden field, the consent wording, and the privacy and terms paragraphs. They were run against every sentence on 58 live sites before merging. A rented site never meets them.
+
 ## 2026-09-30 (build method): competitor review mining before writing
 
 Operator instruction: "Let's put review mining into our workflow from here on out." /new-site and /new-page now pull the Google reviews of three to five local competitors before copy is written, and turn the homeowner complaints and questions into FAQs and page sections. Rule: never name a competitor, quote a review, or state a review's price or warranty claim as fact. Tool and method live in compass-kb (scripts/review-mine.py, wiki/build/review-mining.md). No checker change.
