@@ -111,7 +111,7 @@ Word count: 1,800 to 3,000 words.
 
 Section order (12 sections, locked):
 
-1. **Trust strip in header.** Logo, phone with click-to-call, then text: "Licensed and Insured" plus license number if real and tenant-attributable. Never reuse a license number across sites with different niche categories.
+1. **Trust strip in header.** Logo and phone with click-to-call. On a rented site only, add "Licensed and Insured" plus the tenant's real license number. A site that sells its leads prints no license or insurance claim here. Never reuse a license number across sites with different niche categories.
 2. **H1 with brand + service cluster.** Formula: `{Brand Name}: {Service Type} in {City}, {State}`. Example: "Tulsa Foundation Experts: Foundation Repair, Pier Installation, and Crawl Space Solutions in Tulsa, OK."
 3. **Intro paragraph (2 to 3 paragraphs, 100 to 200 words).** Mention years of experience (real numbers only), city name in the first 100 words, and the climate/soil/local condition that drives the niche.
 4. **Lead form directly under the hero, as section two.** Exactly six visible fields plus the TCPA consent block. Full spec in SECTION 2A, which is locked and overrides any older field list. This section sits ABOVE the education content, never below it, and the hero button jumps to it rather than linking off to /contact.
@@ -150,9 +150,9 @@ Every item below traces to a defect found on a live portfolio site, which is why
 
 1. **Exactly six visible fields: name, phone, email, city, what the job is, and when they want it built** (operator instruction 2026-09-14, which replaced the four-field ask). Phone and email are both required, so a lead that does not answer the phone is still reachable, and the endpoint's spam scoring stops charging 50 points for a submission with neither. Nothing else goes on: these six and no seventh.
 
-1b. **Every visible field is required** (operator instruction 2026-09-18, swept across all 61 sites the same day). Not just phone and email: name, the location field, the job or situation dropdown, the timeline dropdown, any free-text notes box, and the TCPA consent box. The only fields that stay unrequired are hidden tracking inputs and the spam honeypot, and a required honeypot would block every real submission. **Expect submissions per visitor to fall again, on top of the six-field drop.** Same trade as 1a: this portfolio is paid on contracts that close, and a partly filled lead a contractor cannot act on is not worth what the raw count implies. Reversing is a portfolio re-sweep on measured volume, the operator's call.
+1b. **Every visible field is required** (operator instruction 2026-09-18, swept across all 61 sites the same day). Not just phone and email: name, the location field, the job or situation dropdown, the timeline dropdown, any free-text notes box, and the TCPA consent box. The only fields that stay unrequired are hidden tracking inputs and the spam honeypot, and a required honeypot would block every real submission. **Expect submissions per visitor to fall again, on top of the six-field drop.** Same trade as 1a: a partly filled lead nobody can act on is not worth what the raw count implies, whether the site is rented or sells its leads. Reversing is a portfolio re-sweep on measured volume, the operator's call.
 
-1a. **What the four-field rule bought, and what the operator traded it for.** The retired rule was evidence-backed: a phone field alone costs 30 to 48 percent of completions, and every added required field costs more. The trade is deliberate and belongs to the money model rather than to conversion rate. This portfolio earns a commission on contracts that close, not on leads delivered, and a lead with two contact channels and a stated timeline is worth more to a contractor than a lead with one channel and no timeline. **Expect submissions per visitor to fall. That is the known price, not a defect to fix by quietly dropping a field.** If it falls far enough to hurt, the decision to reverse is the operator's, made on measured form volume, and it is a portfolio re-sweep rather than a per-site edit.
+1a. **What the four-field rule bought, and what the operator traded it for.** The retired rule was evidence-backed: a phone field alone costs 30 to 48 percent of completions, and every added required field costs more. The trade is deliberate and belongs to the money model rather than to conversion rate. A rented site earns a commission on contracts that close. A site that sells its leads is paid by the company that receives the request (2026-12-29). On both, a lead with two contact channels and a stated timeline is worth more to a contractor than a lead with one channel and no timeline. **Expect submissions per visitor to fall. That is the known price, not a defect to fix by quietly dropping a field.** If it falls far enough to hurt, the decision to reverse is the operator's, made on measured form volume, and it is a portfolio re-sweep rather than a per-site edit.
 2. **Every dropdown leads with an empty placeholder option, and keeps a neutral answer inside the list.** The placeholder is `<option value="" disabled selected>Choose one</option>`; the neutral answer, for example "Not sure yet", stays as a real selectable option below it. Both parts matter. A dropdown with no neutral default silently submits its first real option for every visitor who never touches it, which the contractor reads as a stated fact, and a dropdown whose default already holds a real value makes `required` do nothing at all. That second half is the 2026-09-18 correction: before the sweep, every timeline dropdown in the portfolio defaulted to "Not sure yet", so marking it required would have enforced nothing.
 
 2a. **The timeline control is a dropdown, never a free-text box or a date picker.** A free-text box returns unsortable prose and a date picker asks for a precision nobody has before a contractor has seen the lot. Five options plus the neutral default, worded so the contractor can sort by them: as soon as possible, within three months, three to six months, more than six months out, and pricing it for a budget. That last one is the valuable one: it tells a contractor which leads to call last without the homeowner having to say so.
@@ -187,7 +187,7 @@ Every item below traces to a defect found on a live portfolio site, which is why
 
 13. **The consent block sits beside a required checkbox that starts empty, and its exact wording is saved with every lead** in a hidden field named `consent_text`, built from the same constant as the label (operator instruction 2026-12-29). On a site that sells its leads it names the site brand, the lead buyer, and a local [NICHE] business. Templates and the saved-record rules: COMPLIANCE_STANDARDS.md.
 13a. **The consent block names exactly the channels the form collects, and never names text messaging** (operator instruction 2026-08-11, unchanged). The form now collects an email, so the consent names the phone number and the email address, and the opt-out is asking to be removed during any call or replying to any email. No form on any site consents to texts, because the numbers do not send them, and "reply STOP to any text" points at a mechanism that does not exist. Canonical templates: COMPLIANCE_STANDARDS.md. **The field and the consent move in the same commit, in both directions:** consent naming a channel the form does not collect is over-disclosure, and a form collecting a channel the consent does not name is contacting people on a channel they never agreed to. The second is the worse one.
-13b. **Sweep the copy that describes who gets the request.** Changing the consent changes what the rest of the site may say. When a site moves from rented to selling its leads, look for "we do not sell your information" on the privacy page and in the CTA band, "not a national lead list" under the form, "one request, one contractor" in a hero, "we confirm the builder is on the roster" on an about page, and the same claims again in FAQ answers, the FAQ schema, thank-you pages, meta descriptions and `llms.txt`. Search the BUILT site for all of them, not the form component.
+13b. **Sweep the copy that describes who gets the request.** Changing the consent changes what the rest of the site may say. When a site moves from rented to selling its leads, look for "we do not sell your information" on the privacy page and in the CTA band, "not a national lead list" under the form, "one request, one contractor" in a hero, "we confirm the builder is on the roster" on an about page, "licensed", "certified" or "insured" said of whoever calls or does the job, the rented-site footer, and the same claims again in FAQ answers, the FAQ schema, thank-you pages, meta descriptions and `llms.txt`. Search the BUILT site for all of them, not the form component.
 14. **Sweep the copy that describes the fields.** The privacy page's collected-data list and its how-you-hear-back section, any how-it-works step, the form's own lead-in line, any "put it in your message" instruction, and the contact page's meta description all have to match the six fields. Live sites have shipped a privacy policy pointing at a free-text box that no longer existed, and the 2026-09-14 sweep found four separate places on one site still describing a four-field form, including a meta description reading "Four fields, no email". **Grep for the old field count and for "no email" before opening the pull request**, because the form component is the one place this change is obvious and every other place is silent.
 
 **The gate that makes all of it real**
@@ -341,8 +341,7 @@ Run every template through Google's Rich Results Test before publishing. Fix all
 ### Header strip (every page)
 
 - Phone with click-to-call link.
-- Real license number if the tenant is licensed and the site is in pre-tenant mode. Use placeholder text like "Licensed and Insured" until a real license is attributable.
-- "Insured & Bonded" in plain text.
+- On a rented site only: the tenant's real license number, and "Insured & Bonded" if that is true of the tenant. A site that sells its leads prints neither, and no "Licensed and Insured" placeholder, because we do not know who will call.
 
 ### Body trust signals
 
@@ -354,7 +353,7 @@ Run every template through Google's Rich Results Test before publishing. Fix all
 ### Footer
 
 - Real LLC ownership disclosure: "© 2026 Compass Camper LLC. All Rights Reserved."
-- Compliance disclaimer (full version in Section 11).
+- Compliance disclaimer: the template for the kind of site it is, in COMPLIANCE_STANDARDS.md, "Footer disclaimer (every page)".
 - Phone with click-to-call. Name, phone, and URL only: no street address on any site, ever (operator ruling 2026-07-22). No embedded map, see Section 8.
 - Contact email, always compassleadgroup@gmail.com, never a per-domain brand address. Full rule in Section 11.
 - No business hours. Published hours imply staffed premises this entity does not have.
@@ -370,6 +369,8 @@ Run every template through Google's Rich Results Test before publishing. Fix all
 - Independent licensed professionals
 - We connect homeowners with...
 - Free, no-obligation inspection from a licensed contractor
+
+On a site that sells its leads, the lines that say licensed, insured or matched are only for statements about the trade or the law, never about who will call or do the job (COMPLIANCE_STANDARDS.md, "Allowed language").
 
 **Forbidden:**
 - Vetted / pre-screened / hand-selected (creates legal exposure without documented vetting process)
@@ -524,11 +525,9 @@ Skip mass directory submissions. Skip "500 citations for $99" services. ROI flat
 
 ## SECTION 11: LEGAL AND COMPLIANCE
 
-### Footer disclaimer (every page, verbatim)
+### Footer disclaimer (every page)
 
-```
-This website is operated by Compass Camper LLC (Oregon), a licensed marketing and lead generation company. {SITE_BRAND} is a marketing service that connects homeowners with independent, licensed {NICHE} contractors. All {NICHE} and related services are performed by independent licensed contractors operating under their own licenses and insurance. Compass Camper LLC does not perform {NICHE} work and is not a licensed contractor.
-```
+The two templates, one for a site that sells its leads (the default) and one for a rented site, are in COMPLIANCE_STANDARDS.md, "Footer disclaimer (every page)". Copy the one that fits, word for word. This section used to carry its own version, which promised licensed contractors on every site; it was removed on 2026-12-29 so the two files cannot disagree.
 
 ### Contact email (locked; one address, portfolio-wide)
 
@@ -716,18 +715,14 @@ Before pushing a site live, verify every item:
 
 Once a tenant contractor is signed, layer in these changes (do NOT do these in pre-tenant mode):
 
-- First, move the site from selling its leads to rented, in one commit: consent, saved wording, routing line, /privacy, /terms, /about and how-we-make-money (TENANT_ACTIVATION.md, "Take the lead buyer off the site").
+- First, move the site from selling its leads to rented, in one commit: consent, saved wording, routing line, footer, /privacy, /terms, /about and how-we-make-money (TENANT_ACTIVATION.md, "Take the lead buyer off the site").
 - Swap branded phone number to tenant-routed CallRail tracking number.
 - Display tenant's real contractor license number with the disclosure: "Work performed by {Tenant Business Name}, License #{number}, fully insured and bonded."
 - Add tenant's real GBP review embed (if tenant has 10+ reviews on their GBP).
 - Replace generic stock photos with tenant's real project photos (with consent).
 - Add tenant's real "About the contractor" section linking to their GBP.
 
-Footer disclaimer expands to:
-
-```
-This website is operated by Compass Camper LLC (Oregon), a licensed marketing and lead generation company. Leads generated through this site are forwarded to {Tenant Business Name}, a licensed and insured {niche} contractor (License #{tenant-license-number}). Compass Camper LLC does not perform {niche} work.
-```
+Footer disclaimer: copy the rented-site template in COMPLIANCE_STANDARDS.md, "Footer disclaimer (every page)", word for word. You may add one sentence after it: "Requests from this site go to {Tenant Business Name}, License #{number}."
 
 ---
 

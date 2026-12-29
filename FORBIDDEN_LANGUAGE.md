@@ -27,7 +27,7 @@ The brand never performs the work, so the brand never says it does:
 - [ ] we fix
 - [ ] any equivalent first-person trade claim (we replace, we inspect, we remediate, we build, our crews, our technicians)
 
-Correct framing: "a licensed contractor who works your county diagnoses..." or "licensed contractors handle...".
+Correct framing: "a contractor who works your county diagnoses..." or "local contractors handle...". Write "licensed" only where the law requires the license for that work, as a fact about the law and never as a promise about who will call. On a rented site it may also describe the contractor renting it, if that contractor holds the license.
 
 Note, 2026-08-22: this line used to model "the contractor we connect you with", and that phrasing is retired. It is compliant but it narrates the handoff, which costs conversion on hire-intent queries. Name who does the work; do not describe how the lead reaches them. See VOICE.md, "Sell the outcome, not the mechanism". The ban on first-person trade claims above is unchanged and is not what that section relaxes.
 
@@ -50,7 +50,8 @@ Added 2026-12-29. True on a rented site, false on one that sells its leads. Whic
 - [ ] one request, one contractor; one contractor, not five; you will not be called by several companies
 - [ ] your request goes straight to, or directly to, a contractor
 - [ ] we check, confirm, choose or set requirements for the contractor who calls
-- [ ] contractor license numbers are available on request (drop it from the footer, keep the rest)
+- [ ] contractor license numbers are available on request
+- [ ] the contractors we connect people with, or whoever calls or does the job, are licensed, certified or insured (a fact about the law, or advice on what to check, is fine)
 
 Correct framing: "A local [NICHE] business will reach out about your project."
 
@@ -60,5 +61,5 @@ Correct framing: "A local [NICHE] business will reach out about your project."
 
 ## How to use this list
 
-- Building: write copy that never needs these phrases. Attribute credentials to the partner contractor.
+- Building: write copy that never needs these phrases. On a rented site, credit a license or certification to the contractor who holds it. On a site that sells its leads, mention one only as a fact about the law or as hiring advice.
 - Auditing: grep for each term case-insensitively across the whole repo, including .astro, .ts, .md, and config files. Any hit is a fail with file and line.

@@ -6,7 +6,7 @@ House voice reference for all Compass site copy. The goal: content that is disti
 
 ## Who is speaking
 
-The brand is a knowledgeable local connector, not a contractor and not a cheerleader. It knows the problem, knows what the fix involves, and knows how to get a licensed contractor looking at it. It speaks like a straight-shooting neighbor who has seen this problem before, not like a sales page.
+The brand is a knowledgeable local connector, not a contractor and not a cheerleader. It knows the problem, knows what the fix involves, and knows how to get a contractor looking at it. It speaks like a straight-shooting neighbor who has seen this problem before, not like a sales page.
 
 ## Tone
 
@@ -44,7 +44,7 @@ Never use:
 - The contractor does the work. Always. Name who does it; do not narrate how they got there. "An independent local contractor who works your county", not "we will...". The older version of this line modeled the phrase "the contractor we connect you with", which is exactly the habit the next section now bans. That phrasing is retired.
 - Describe the service factually: what it involves, what it costs locally, how long it takes, what affects the price.
 - Local specifics make the page: soil types, weather patterns, permit quirks, regional price ranges. Real ones only.
-- Credentials belong to the contractor: "licensed, insured contractors" as a category description is fine; named endorsements and vetting claims are not (see FORBIDDEN_LANGUAGE.md).
+- Credentials belong to the contractor: "licensed, insured contractors" as a general statement about the trade is fine, but on a site that sells its leads never about who will call or do the job; named endorsements and vetting claims are not (see FORBIDDEN_LANGUAGE.md).
 
 ## Sell the outcome, not the mechanism
 
@@ -69,7 +69,7 @@ Same information, no play-by-play of how the lead travels.
 
 | Instead of | Write |
 |---|---|
-| "We connect you with a licensed contractor" | "A licensed contractor who works your county prices the job" |
+| "We connect you with a licensed contractor" | "A contractor who works your county prices the job" |
 | "Get a free quote from our referral service" | "Get a real number on your build" |
 | "How the referral works" | "How it works" |
 | "Only the contractor we send your request to can price it" | "Only the contractor who walks your site can price it" |
@@ -78,7 +78,7 @@ Same information, no play-by-play of how the lead travels.
 
 **Honest-limitation passages stay, reframed.** Refusing to quote a number is a trust asset and must not be deleted to reduce mechanism language. Rewrite it onto the real reason instead of a self-description: "only a contractor standing on your site can price it", not "we are a marketing and referral service, so we cannot".
 
-**Governed strings are untouched by this rule.** The header disclosure strip, footer entity disclaimer, TCPA consent, and form disclosure keep their exact wording. They are what make this reframe safe: the disclosure does the disclosing, so the sales copy does not have to.
+**Governed strings are untouched by this rule.** The footer entity disclaimer, TCPA consent, and form disclosure keep their exact wording. They are what make this reframe safe: the disclosure does the disclosing, so the sales copy does not have to.
 
 ## Never name the operating entity in marketing copy
 
@@ -86,7 +86,7 @@ Operator instruction, 2026-08-23. "Compass Camper LLC", and "Compass Lead Group"
 
 Banned in marketing copy: page body text, FAQ answers, hero paragraphs, cost and response blocks, fine print near a form, and contact-page blurbs.
 
-Allowed and unchanged: the header disclosure strip, the footer entity disclaimer, `/about/`, `/terms/`, `/privacy/`, `/disclosure/`, `/how-we-make-money/`, `/how-it-works/`, and JSON-LD schema. The TCPA consent block names the site brand instead, per the same-day forms ruling in CHANGELOG.md. Those satisfy every disclosure obligation in COMPLIANCE_STANDARDS.md, which is exactly why the sales copy does not have to repeat them.
+Allowed and unchanged: the footer entity disclaimer, `/about/`, `/terms/`, `/privacy/`, `/disclosure/`, `/how-we-make-money/`, `/how-it-works/`, and JSON-LD schema. The TCPA consent block names the site brand instead, per the same-day forms ruling in CHANGELOG.md. Those satisfy every disclosure obligation in COMPLIANCE_STANDARDS.md, which is exactly why the sales copy does not have to repeat them.
 
 **The same rule covers the lead buyer (2026-12-29).** On a site that sells its leads, "OnCore Leads" appears in the consent block, `/privacy/`, `/terms/` and `/how-we-make-money/` or `/disclosure/`, and nowhere else. A homeowner reads "a local metal roofing business will reach out about your project" everywhere else.
 

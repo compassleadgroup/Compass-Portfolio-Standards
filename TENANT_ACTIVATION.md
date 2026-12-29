@@ -17,11 +17,10 @@ When a tenant contractor is signed, these things become factually true:
 3. That contractor performs the actual work
 4. Real customer reviews will accumulate over time
 
-The site can now reflect these new truths. But it remains a marketing service operated by Compass Camper LLC. The disclosure strip, footer disclaimer, and core operating-entity language never change.
+The site can now reflect these new truths. But it remains a marketing service operated by Compass Camper LLC. The core operating-entity language never changes, and the footer always says "is not a licensed contractor". Which footer template the site uses depends on whether it sells its leads or is rented.
 
 **What stays the same forever:**
-- Header disclosure strip ("not a licensed contractor")
-- Footer legal disclaimer
+- A footer disclaimer on every page that says Compass Camper LLC "is not a licensed contractor"
 - Compass Camper LLC as the operating entity
 - A TCPA consent checkbox on every form, with its exact wording saved with each lead (who it names changes, see the next section)
 - Privacy and Terms pages (what they say about sharing changes, see the next section)
@@ -39,6 +38,7 @@ Added 2026-12-29. A site with no tenant sells its leads by default, so its form,
 - [ ] Consent block back to the rented-site template, naming the site brand and a [SERVICE] contractor. The hidden `consent_text` field follows, because both come from one constant
 - [ ] Routing line back to the rented-site version (BUILD_PLAYBOOK.md SECTION 2A, item 9)
 - [ ] /privacy, /terms, /about and the how-we-make-money page: the lead-buyer paragraphs come off
+- [ ] Footer: the rented-site template (COMPLIANCE_STANDARDS.md, "Footer disclaimer (every page)")
 - [ ] Search the built site for the lead buyer's name. Zero hits
 - [ ] One test lead read back from the database with the new wording on it
 
@@ -103,10 +103,12 @@ If you document and execute this process for each tenant, "vetted" becomes defen
 
 The following changes should be made when a tenant is signed. These are the standardized revisions that work across foundation repair, roofing, HVAC, plumbing, or any service vertical.
 
-### Revision 1: Header disclosure strip update
+### Revision 1: Disclosure line above the form (the three editorial sites only)
 
-**Pre-tenant copy (matches the shortened 2026-07-11 template in COMPLIANCE_STANDARDS.md):**
-> "A marketing service, not a licensed contractor. [SERVICE] work is performed by independent licensed local contractors."
+No site has a header strip (retired 2026-08-23). Skip this step on every other site.
+
+**Pre-tenant copy:**
+> "A marketing service, not a licensed contractor. [SERVICE] work is performed by independent local contractors."
 
 **Post-tenant copy:**
 > "A marketing service, not a licensed contractor. [SERVICE] work is performed by our partner [TENANT_BRAND], License #[LICENSE_NUMBER]."
@@ -116,19 +118,19 @@ The disclosure stays. The framing updates to name the tenant.
 ### Revision 2: Footer tagline update
 
 **Pre-tenant copy:**
-> "Connecting [CITY]-area homeowners with licensed, insured [SERVICE] contractors. Fast response. Honest assessments."
+> "Connecting [CITY]-area homeowners with independent local [SERVICE] contractors."
 
 **Post-tenant copy:**
 > "Connecting [CITY]-area homeowners with [TENANT_BRAND], our trusted local [SERVICE] partner. Fast response. Honest assessments."
 
-### Revision 3: Footer legal disclaimer (NO CHANGE)
+### Revision 3: Footer legal disclaimer (switch to the rented-site template)
 
-Keep current text. The legal disclaimer is correct as-is.
+Use the rented-site template in COMPLIANCE_STANDARDS.md, "Footer disclaimer (every page)", word for word. "Compass Camper LLC is not a licensed contractor" stays in both.
 
 ### Revision 4: Homepage hero sub-headline
 
 **Pre-tenant copy:**
-> "Get a free, no-obligation foundation inspection from a licensed local contractor today."
+> "Get a free, no-obligation [SERVICE] inspection from a local contractor."
 
 **Post-tenant copy:**
 > "Get a free, no-obligation [SERVICE] inspection from our partner contractor, [TENANT_BRAND]."
@@ -138,7 +140,7 @@ Keep current text. The legal disclaimer is correct as-is.
 The four trust pillars get upgrades. Specifically the "Licensed and Insured" pillar:
 
 **Pre-tenant copy:**
-> "Licensed and Insured Contractors: Every contractor you're matched with is required to carry current [STATE] contractor licensing and general liability insurance."
+> "Before you hire: ask to see a current license, where [STATE] requires one, and proof of general liability insurance. We do not check these for you."
 
 **Post-tenant copy:**
 > "Licensed and Insured: Our partner contractor [TENANT_BRAND] holds current [STATE] contractor license #[LICENSE_NUMBER] and carries general liability insurance. License and insurance documentation is available upon request."
@@ -317,7 +319,7 @@ If the tenant has been featured in local news, blogs, or industry publications, 
 
 Regardless of how many tenants are signed or how successful the site becomes, these elements stay forever:
 
-1. **Compass Camper LLC operating entity disclosure** in header strip and footer
+1. **Compass Camper LLC operating entity disclosure** in the footer
 2. **A TCPA consent checkbox** on every form, with its exact wording saved with each lead. The parties it names change with the kind of site
 3. **Privacy and Terms pages** with required disclosures. What they say about sharing changes with the kind of site
 4. **Schema entity type** for Compass Camper LLC stays as ProfessionalService (not contractor)
@@ -335,9 +337,9 @@ If the tenant partnership ends (contract expires, dispute, tenant goes out of bu
 2. Remove tenant-specific Organization schema
 3. Remove tenant license numbers, certifications, and branded references
 4. Remove tenant-specific testimonials and reviews from on-site display (though they can stay on the tenant's own GBP/Google reviews)
-5. Update the header disclosure strip back to plural "licensed contractors" language
+5. Put the footer back to the COMPLIANCE_STANDARDS.md template for the kind of site it is now ("Footer disclaimer (every page)")
 6. Pause any lead generation until a new tenant is signed OR have a documented process for honest handling of incoming leads (referral to a third party, honest "we're between partners" notice, etc.)
-7. To go back to selling the site's leads, put the lead-buyer wording back first: consent, routing line, /privacy, /terms, /about and how-we-make-money, in one commit (COMPLIANCE_STANDARDS.md, "Two kinds of site"). A lead collected under the tenant's wording cannot be sold, because that homeowner never agreed to it
+7. To go back to selling the site's leads, put the lead-buyer wording back first: consent, saved wording, routing line, footer, /privacy, /terms, /about and how-we-make-money, in one commit, and take off every line that says whoever calls or does the job is licensed, certified or insured (COMPLIANCE_STANDARDS.md, "Two kinds of site"). A lead collected under the tenant's wording cannot be sold, because that homeowner never agreed to it
 
 **Do not leave outdated tenant claims on the site after the partnership ends.** That becomes false advertising.
 
@@ -360,7 +362,7 @@ Use this checklist when activating a new tenant relationship.
 
 ### Site copy updates
 - [ ] Lead buyer taken off the site ("Take the Lead Buyer Off the Site", above)
-- [ ] Header disclosure strip updated with tenant name
+- [ ] Editorial sites only: the disclosure line above the form updated with tenant name
 - [ ] Footer tagline updated
 - [ ] Homepage hero sub-headline updated
 - [ ] "Why Trust Us" trust pillars updated with tenant license number
@@ -395,7 +397,7 @@ Use this checklist when activating a new tenant relationship.
 ### Final review
 - [ ] Build runs clean (`npm run build`)
 - [ ] Re-read homepage, About, and Contact aloud — does it feel honest?
-- [ ] Footer legal disclaimer unchanged
+- [ ] Footer is the rented-site template, word for word, and says "is not a licensed contractor"
 - [ ] No fake claims slipped in
 - [ ] Deploy to live site
 - [ ] Verify changes on live URL with hard refresh

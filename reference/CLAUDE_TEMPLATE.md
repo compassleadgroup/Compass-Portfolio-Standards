@@ -30,7 +30,7 @@ For specific page content, refer to `PROJECT_BRIEF.md` in the project root.
 **Brand name:** SITE_BRAND
 **Domain:** DOMAIN
 **Legal operating entity:** Compass Camper LLC (Oregon)
-**Business model:** Marketing service that connects PRIMARY_CITY-area homeowners (or property managers, depending on niche) with vetted, licensed NICHE contractors. We do not perform NICHE work directly. We are a lead generation and marketing platform.
+**Business model:** Marketing service that connects PRIMARY_CITY-area homeowners (or property managers, depending on niche) with independent local NICHE contractors. We do not perform NICHE work directly. We are a lead generation and marketing platform.
 **Target market:** Homeowners (or property managers, depending on niche) in the METRO_NAME and surrounding suburbs
 **Site type:** Static SEO-optimized lead generation website (rank-and-rent model)
 
@@ -103,8 +103,8 @@ Use Lucide icons. Consistency matters — never mix icon libraries on the same s
 - **NO fake certifications, awards, or BBB ratings.**
 - **NO fake testimonials, reviews, or customer photos.** Skip these sections entirely until a real tenant provides real reviews.
 - **NO fake team bios with stock photos.** Don't invent named individuals.
-- **YES to "vetted," "licensed," "trusted," "local," "experienced."** Honest descriptors of partner contractors.
-- **YES to "our network," "our partner contractors," "the licensed professionals we work with."**
+- **NO to "vetted," "our network" and "trusted partners."** They are banned in FORBIDDEN_LANGUAGE.md.
+- **On a site that sells its leads (the default), never say that whoever calls or does the job is licensed, certified or insured.** "Licensed" is for facts about the law and for hiring advice.
 
 ### Style guide
 - Avoid em dashes (—). Use commas, periods, parentheses, or "to" instead. They feel AI-generated.
@@ -170,15 +170,15 @@ Use Lucide icons. Consistency matters — never mix icon libraries on the same s
 ## Legal & Compliance Requirements
 
 ### Footer disclaimer (every page)
-"This website is operated by Compass Camper LLC (Oregon), a licensed marketing and lead generation company. SITE_BRAND is a marketing service that connects homeowners with independent, licensed NICHE contractors. All NICHE and related services are performed by independent licensed contractors. Compass Camper LLC is not a licensed contractor and does not perform NICHE work directly. Contractor license numbers are available upon request."
+Copy the template for the kind of site it is from COMPLIANCE_STANDARDS.md, "Footer disclaimer (every page)", word for word. Do not keep a second copy here.
 
 ### About page must include
 - Clear identification of Compass Camper LLC as the operator
 - Explanation that the site is a marketing service, not a contractor
-- Statement that all work is performed by independent licensed contractors
+- Statement that all work is performed by independent contractors
 
 ### Form privacy microcopy
-"We respect your privacy. Your information is only shared with the licensed contractor we match you with. See our Privacy Policy for details."
+Use the consent template in COMPLIANCE_STANDARDS.md, "Form privacy/consent block", and nothing else. Never say information is only shared with one contractor.
 
 ---
 

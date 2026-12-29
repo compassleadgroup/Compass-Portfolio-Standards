@@ -19,7 +19,7 @@ Read the current versions of these files from the compass-standards repo (compas
 3. SCHEMA_WHITELIST.md
 4. reference/CLAUDEwebdesign_copy.md (the design rulebook)
 
-Also read reference/CLAUDE_TEMPLATE.md from the standards repo and use it to generate the site's CLAUDE.md.
+Also read reference/CLAUDE_TEMPLATE.md from the standards repo and use it to generate the site's CLAUDE.md. It is older than the files above. Where they differ (the footer, the form line, how contractors are described, the schema list), the files above win.
 
 ## Ask the operator for
 
@@ -71,14 +71,14 @@ Lead capture (non-negotiable, built in batch one, never a later pass):
 
 - Read SECTION 2A of BUILD_PLAYBOOK.md and build every item in it. It is locked and it overrides any older field list elsewhere in the playbook.
 - The short version, so nothing gets missed: a six-field form (name, phone, email, city, what the job is, when they want it built), phone and email both required, placed directly under the hero as section two with the hero button jumping to it; a neutral first option on BOTH dropdowns; an invisible spam honeypot; a sticky mobile call bar that prints the digits and renders through tablet widths; a "Prefer to talk" phone line under the form for desktop; the routing line printed under every submit and in the sitewide CTA band; a required consent checkbox that starts empty, naming the phone number and the email address and never naming text, with its exact wording saved in a hidden `consent_text` field; an ask on every reachable page including the /locations hub.
-- A new site sells its leads unless a contractor has already signed for it. Use the lead-buyer templates in COMPLIANCE_STANDARDS.md ("Two kinds of site") for the consent, the routing line, /privacy, /terms, /about and how-we-make-money, and never write that information is not sold, that it is not a lead list, or that only one contractor gets the request.
+- A new site sells its leads unless a contractor has already signed for it. Use the lead-buyer templates in COMPLIANCE_STANDARDS.md ("Two kinds of site") for the consent, the routing line, the footer, /privacy, /terms, /about and how-we-make-money, and never write that information is not sold, that it is not a lead list, that only one contractor gets the request, or that whoever calls is licensed, certified or insured.
 - On a rented site only: choosing "licensed" or "independent" in the routing line is the threshold test in SECTION 2A, not a does-the-state-license-it question. Get this one right per site: it is a claim and it carries the evidence bar.
 - Never print a response time or any other promise about what the contractor will do. Never print a text-us line unless the operator confirms inbound SMS reaches a human.
 - The build is not done until a test submission has landed in the inbox. A form that renders is not a form that delivers. With the shared endpoint there is no key to get wrong, so the two things that can still break a site's form are a missing Turnstile site key and a deployment that did not actually ship: **a merged pull request is not a deployed site**, and one site served the retired form for four hours after its migration merged because its deployment had failed.
 
 Compliance on every page:
 
-- Header disclosure strip.
+- No header disclosure strip (retired 2026-08-23). The footer carries the disclosure.
 - Footer disclaimer naming Compass Camper LLC as a marketing and lead generation company.
 - TCPA consent block above every form submit button.
 - Use the exact copy templates from the Required Page Elements section of COMPLIANCE_STANDARDS.md. Do not reword them.
@@ -87,13 +87,13 @@ Schema:
 
 - Only Organization, ProfessionalService, Service, FAQPage, BreadcrumbList.
 - Never LocalBusiness, Review, or AggregateRating.
-- Descriptions must state the site connects homeowners with licensed contractors.
+- Descriptions must state the site connects homeowners with independent local contractors. Never "licensed", "certified" or "insured" there on a site that sells its leads.
 
 Language:
 
 - Zero forbidden words (check FORBIDDEN_LANGUAGE.md).
 - No fake reviews, team photos, fabricated history, or invented trust signals.
-- Attribute any contractor credential to the partner contractor, never to Compass Camper LLC.
+- Never say Compass Camper LLC holds a license or certification. On a rented site, credit it to the contractor who holds it. On a site that sells its leads, mention one only as a fact about the law or as hiring advice.
 - No em dashes anywhere, including alt text.
 
 CI gate:
