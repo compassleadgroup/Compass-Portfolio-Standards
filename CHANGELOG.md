@@ -14,6 +14,8 @@ Follow-up to the change below. Once a site sells its leads we do not know which 
 
 **Leftovers of the header strip are gone from the active files.** It was retired on 2026-08-23, but the audit, new-site, new-page and re-skin commands and the tenant checklists still asked for it. The automatic reviewers on three site repos had copied the old rule, and one of them blocked this change on Tulsa Foundation Experts for having no strip. Their rules were corrected the same day.
 
+**Warranties follow the same rule.** The list of allowed phrases still offered "Offer written warranties", and the home page steps in BUILD_PLAYBOOK.md still ended on a warranty handoff. Both now say a site that sells its leads tells people to get any warranty in writing, because we do not know who will do the work.
+
 **Enforcement.** Two new hard-fail rules, `credential-promised` and `old-money-line`, only on a site that names a lead buyer. `license-numbers-offered` now also catches "credentials are available on request". The first rules missed common wordings ("your request goes to a licensed contractor", "we do not rent, trade, or sell your information", any "don't" typed with a curly apostrophe) and rejected true lines ("once you opt out, we will not sell your information again"), so all of them were rewritten and tested: no false alarm on 168,834 sentences from the 58 finished sites, and 1,230 of the old false sentences caught, up from 831. The spelling check no longer rejects "immunocompromised".
 
 ## 2026-12-29 (forms and legal pages): sites sell their leads by default, and every lead saves its consent wording
