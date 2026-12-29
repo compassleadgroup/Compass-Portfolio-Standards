@@ -1,6 +1,6 @@
 # COMPLIANCE_STANDARDS.md — Master Reference for All Rank-and-Rent Sites
 
-**Use:** Apply these standards to every new site built under Compass Camper LLC. This is the default state of a site BEFORE a tenant contractor is signed. Once a tenant is signed, layer in changes from TENANT_ACTIVATION_PLAYBOOK.md.
+**Use:** Apply these standards to every new site built under Compass Camper LLC. This is the default state of a site BEFORE a tenant contractor is signed. Once a tenant is signed, layer in changes from TENANT_ACTIVATION.md.
 
 **Last updated:** May 2026
 **Operating entity:** Compass Camper LLC (Oregon)
@@ -9,7 +9,7 @@
 
 ## Core Principle
 
-Every site Compass Camper LLC operates is a marketing service that connects homeowners with licensed local contractors. Compass Camper LLC does not perform service work, does not employ tradespeople, and does not directly negotiate scope or pricing on jobs.
+Every site Compass Camper LLC operates is a marketing service that connects homeowners with independent local contractors. Compass Camper LLC does not perform service work, does not employ tradespeople, and does not directly negotiate scope or pricing on jobs.
 
 The footer disclaimer states this. The body copy must reinforce it. The FTC's "net impression" doctrine treats a site as deceptive if a reasonable consumer encounters body copy that contradicts the disclaimer, even if the disclaimer is technically present.
 
@@ -50,6 +50,8 @@ These are honest, descriptive, and convert well:
 - "Free, no-obligation inspection from a licensed contractor"
 - Specific verifiable claims: "Licensed in [state]," "Carry general liability insurance," "Offer written warranties"
 
+**On a site that sells its leads (the default since 2026-12-29), the lines above that say licensed, insured or matched are only for statements about the trade or the law.** They are never about who will call or who does the visitor's job, because we do not know who that is. Write "an independent local contractor", "a local roofing business" or "a free inspection from a local contractor" instead.
+
 ### Style consistency
 
 - No em dashes (—). Use commas, periods, parens, or "to" instead.
@@ -88,14 +90,14 @@ These are honest, descriptive, and convert well:
 
 #### Exception: editorial content properties (operator decision 2026-08-07)
 
-**Narrow. It does not apply to any geo rank-and-rent site.** All 53 geo sites keep the header strip exactly as specified above.
+**Narrow. It does not apply to any geo rank-and-rent site.** A geo site relies on the footer disclaimer on every page (the header strip was retired on 2026-08-23).
 
 A site may move the load-bearing disclosure from the header strip to the point of contact **only if every one of these is true**:
 
 1. It is an editorial content property rather than a geo lead-gen site: deep informational pages written to answer a question, no city, county or state pages, no "hire us" framing in the body copy.
 2. **Its body copy is not sales-pitchy.** This is the condition the "Why" above actually turns on. A site that reads as a sales pitch does not qualify, whatever else it is.
 3. **The footer disclaimer still renders on every page, unchanged**, wrapped with `data-nosnippet`.
-4. **Every lead form carries the load-bearing phrase above the fields**, in the same block as the form and visible without interaction: "A marketing service, not a licensed contractor. [SERVICE] work is performed by independent licensed local contractors." This is in addition to the information-sharing disclosure and the TCPA consent, not instead of either.
+4. **Every lead form carries the load-bearing phrase above the fields**, in the same block as the form and visible without interaction: "A marketing service, not a licensed contractor. [SERVICE] work is performed by independent local contractors." (On a rented site the last sentence may say "independent licensed local contractors", if the contractor renting it is licensed.) This is in addition to the TCPA consent, not instead of it.
 5. No page anywhere claims or implies the operator performs the work. The forbidden-language rules are unchanged and still govern.
 
 **The reasoning.** Net impression is judged on what a reasonable consumer encounters. On a geo site every page is a pitch, so the disclosure has to lead. On an editorial property the reader is consuming a sourced reference, and the moment the relationship turns commercial is the form. Putting the disclosure there puts it where the consumer's decision actually is, and the footer disclaimer still appears on every page regardless.
@@ -106,16 +108,19 @@ A site may move the load-bearing disclosure from the header strip to the point o
 
 ### Footer disclaimer (every page)
 
-**Copy template:**
-> "This website is operated by Compass Camper LLC (Oregon), a licensed marketing and lead generation company. [SITE_BRAND] is a marketing service that connects homeowners with independent, licensed [SERVICE] contractors. All [SERVICE] and related services are performed by independent licensed contractors. Compass Camper LLC is not a licensed contractor and does not perform [SERVICE] work directly. Contractor license numbers are available upon request."
+**Copy template, a rented site:**
+> "This website is operated by Compass Camper LLC (Oregon), a marketing and lead generation company. [SITE_BRAND] is a marketing service that connects homeowners with independent, licensed [SERVICE] contractors. All [SERVICE] and related services are performed by independent licensed contractors. Compass Camper LLC is not a licensed contractor and does not perform [SERVICE] work directly. Contractor license numbers are available upon request."
 
-This MUST appear on every page. Same wording across the site.
+**Copy template, a site that sells its leads (the default, added 2026-12-29):**
+> "This website is operated by Compass Camper LLC (Oregon), a marketing and lead generation company. [SITE_BRAND] is a marketing service that connects homeowners with independent [SERVICE] contractors. All [SERVICE] and related services are performed by independent contractors. Compass Camper LLC is not a licensed contractor and does not perform [SERVICE] work directly."
 
-**A site that sells its leads leaves off the last sentence** (added 2026-12-29). We do not know which business will call, so we have no license number to hand over. Everything else in the template stays, above all the phrase "is not a licensed contractor".
+One of these MUST appear on every page. Same wording across the site.
+
+**Why the second one is shorter.** On a site that sells its leads we do not know which business will call. So the footer cannot promise that it is licensed, certified or insured, and we have no license number to hand over. **The phrase "is not a licensed contractor" stays in both, always.** Neither template calls Compass Camper LLC "a licensed marketing company" any more (2026-12-29): it is registered in Oregon, and there is no such license.
 
 ### Both disclosure blocks carry data-nosnippet (added 2026-07-31)
 
-Put `data-nosnippet` on the element wrapping the header disclosure strip and on the element wrapping the footer disclaimer. A site using the 2026-08-07 editorial-content exception has no header strip, so this applies to the footer disclaimer alone.
+Put `data-nosnippet` on the element wrapping the footer disclaimer. It used to go on the header strip too. No site has one since 2026-08-23, and the example below is that old strip, kept only for its markup.
 
 ```html
 <!-- Sibling of <header>, never a child: <header> is sticky, this line is not.
@@ -144,7 +149,7 @@ Which kind a site is decides its consent wording, its legal pages, and what it m
 | Under the form | "A local [NICHE] business will reach out about your project" | "Your request goes to a [licensed or independent] local [trade] contractor" |
 | May say information is not sold | Never | Yes, while it is true |
 
-**A site is one or the other, everywhere on the site, in one commit.** A site whose form names a lead buyer while its privacy page says nothing is sold is making a false statement, and so is the reverse. Moving a site from one kind to the other means changing the consent, the saved wording, the routing line, `/privacy`, `/terms`, `/about` and the how-we-make-money page together. Which sites are rented is recorded in the site pages of compass-kb, not here.
+**A site is one or the other, everywhere on the site, in one commit.** A site whose form names a lead buyer while its privacy page says nothing is sold is making a false statement, and so is the reverse. Moving a site from one kind to the other means changing the consent, the saved wording, the routing line, the footer, `/privacy`, `/terms`, `/about` and the how-we-make-money page together, and rereading every FAQ answer and page description that says who does the work. Which sites are rented is recorded in the site pages of compass-kb, not here.
 
 **The lead buyer's name appears in the consent block, `/privacy`, `/terms` and the how-we-make-money or disclosure page, and nowhere else.** Everywhere else, including the FAQ, the line under the form and the thank-you page, the wording is "a local [NICHE] business". `[NICHE]` is the site's own niche in plain words: metal roofing, septic, radon mitigation, water treatment.
 
@@ -171,7 +176,7 @@ Every part of that sentence is there for a reason, so do not trim it: who may ca
 
 **What this costs, recorded rather than hidden.** Consent covers calls and email, so neither the site operator nor the contractor receiving a lead may text the homeowner. A contractor who texts a lead is outside the consent this site obtained. If that becomes a problem in practice, the fix is an operator decision to restore the channel in these templates and re-sweep the portfolio, not a per-site edit.
 
-**The consent block names the site brand, not the operating entity (operator instruction 2026-08-23).** `[SITE_BRAND]` is the site's own name, exactly as it appears in the header logo and the footer, for example "Cabin Country Septic". Compass Camper LLC is not named in the consent block. It is still named on the same page in the header disclosure strip and the footer entity disclaimer, and in full on /about, /privacy and /terms, so the operating entity remains disclosed to any homeowner who submits the form. What changed is that the sentence a homeowner reads at the moment of consent uses the brand they came to the site for. Nothing else about the consent changes: the parties are the same two (the site and the matched contractor), the channels are the same (phone calls only), and the opt-out is the same. (Updated 2026-12-29: that is now the rented-site wording. A site that sells its leads names a third party, the lead buyer.)
+**The consent block names the site brand, not the operating entity (operator instruction 2026-08-23).** `[SITE_BRAND]` is the site's own name, exactly as it appears in the header logo and the footer, for example "Cabin Country Septic". Compass Camper LLC is not named in the consent block. It is still named on the same page in the footer entity disclaimer, and in full on /about, /privacy and /terms, so the operating entity remains disclosed to any homeowner who submits the form. What changed is that the sentence a homeowner reads at the moment of consent uses the brand they came to the site for. Nothing else about the consent changes: the parties are the same two (the site and the matched contractor), the channels are the same (phone calls only), and the opt-out is the same. (Updated 2026-12-29: that is now the rented-site wording. A site that sells its leads names a third party, the lead buyer.)
 
 Whichever template a site uses, the /privacy collected-data list must match the fields the form actually has. Added 2026-08-03: the single-template version of this rule promised email contact on every four-field form in the portfolio, which is over-disclosure rather than a violation, but it is a claim the form cannot support and it is corrected here centrally rather than patched per site.
 
@@ -199,10 +204,13 @@ Each of these is fine on a rented site and false on one that sells its leads:
 - **That it is not a lead list**: "not a national lead list", "never a call list", "not a lead broker".
 - **That only one company gets it**: "one request, one contractor", "one contractor, not five", "you will not be called by several companies".
 - **That it goes "straight to" or "directly to" a contractor**, or that a licensed or certified contractor is the one who will call. Say "a local [NICHE] business will reach out about your project."
-- **That we check, confirm, choose or set requirements for whoever calls**: "we confirm the builder is on the roster", "every contractor we work with carries insurance". Turn the list into what a homeowner should ask any contractor for. That advice is true no matter who calls.
+- **That we check, confirm, choose or set requirements for whoever calls**: "we confirm the builder is on the roster", "every contractor we work with carries insurance". Turn the list into hiring advice, under "Before you hire anyone, make sure they:". That advice is true no matter who calls.
 - **That contractor license numbers are available on request.** See the footer template.
+- **That a contractor pays us a referral fee, or that our fee never raises your price.** The company that receives the request pays us, and we cannot speak for what anyone charges. Use the how-we-make-money paragraph.
+- **That there will be no robocalls or spam calls.** The consent asks for autodialed and prerecorded calls.
+- **That the contractors we connect people with, or the ones who do all the work, are licensed, certified or insured**, wherever the sentence is about the site: the footer, a tagline, the line above a form, a search description, a button, or the picture shown when a link is shared. Drop the word and keep the sentence: "connects homeowners with independent roofing contractors", "free quotes from local builders". The FAQ answer to "Who does the work?" is the one that matters most, because that is where a homeowner asks who is coming. Say "An independent local contractor", then say what the law requires: "Tennessee requires a state installer permit for this work, so ask to see it."
 
-General copy about who does the work ("a licensed contractor prices the job on site") is unchanged and still allowed. `ci/compliance-check.mjs` fails the build on all of these except the "we check" one, which needs a reader, once a site names a lead buyer.
+Legal facts, hiring advice and general statements are unchanged and still allowed: "state law requires a certified inspector", "get a written estimate from a licensed contractor", "only a licensed contractor on your property can price this". Once a site names a lead buyer, `ci/compliance-check.mjs` fails the build on the common wordings of the banned items above, not on every wording, so a clean run does not prove a site is clean. Read these yourself: the FAQ answer to "Who does the work?", the line under the form, and any sentence that says who will call or that we check or choose contractors.
 
 **Retired 2026-08-23: the separate data-sharing disclosure above the form.** Until this date the standard also required a sentence above every form reading "When you submit this form, your information is shared with a licensed [SERVICE] contractor for the purpose of scheduling your free [inspection/quote/assessment]." That sentence is retired portfolio-wide by operator instruction, and no site may add it back. The reason is redundancy, not a change of posture: every page already carries the header disclosure strip and the footer entity disclaimer, /about states the business model outright, /privacy lists contractors as a party the data goes to, and the TCPA consent block directly above the submit button already names the contractor as a party who may call. The homeowner is told, on the same screen and in the same eyeline, before they submit.
 
@@ -218,7 +226,7 @@ Every Compass Camper LLC site's About page must include:
    - A site that sells its leads: "We operate this website to help [CITY]-area homeowners find [SERVICE] contractors. When you send a request, a local [NICHE] business will reach out about your project. We are paid by the company that receives the request. You pay us nothing."
    - A rented site: "We operate this website to connect [CITY]-area homeowners with licensed, insured [SERVICE] contractors. When you submit an inspection request, your information is forwarded to a licensed local contractor who can schedule your free [inspection/quote]."
 
-3. **Contractor requirements (objective criteria only).** On a rented site these are what the contractor meets. On a site that sells its leads, print the same list as what to ask any contractor for, never as something we require or check:
+3. **Contractor requirements (objective criteria only).** On a rented site these are what the contractor meets. On a site that sells its leads, print the same list as hiring advice, under "Before you hire anyone, make sure they:", and never as something we require or check:
    - Hold current [state] contractor licensing where required
    - Carry current general liability insurance
    - Offer written workmanship warranties on completed work
@@ -252,7 +260,7 @@ Must reference Compass Camper LLC with:
 
 ### Service schema (service pages)
 
-`@type: "Service"` is fine. Description must clarify the service is "connecting homeowners with licensed contractors for [service type]" not "we perform [service type]."
+`@type: "Service"` is fine. Description must clarify the service is "connecting homeowners with independent contractors for [service type]" not "we perform [service type]."
 
 ### FAQPage schema
 
@@ -319,8 +327,8 @@ Every site needs a Privacy Policy at /privacy that includes:
 
 1. **Operating entity disclosure:** Compass Camper LLC (Oregon)
 2. **What data is collected:** Names, phone numbers, email addresses, property addresses, IP addresses, page-visit data
-3. **How data is used:** To match homeowners with licensed contractors, to follow up on inquiries, to improve the service. On a site that sells its leads, also: to share or sell the request, and to let whoever receives it market to the homeowner
-4. **Who data is shared with:** Licensed local contractors who can fulfill the inspection request, third-party service providers (Cloudflare for hosting, Call Rail for call tracking, etc.), and on a site that sells its leads, the lead buyer by name
+3. **How data is used:** To connect homeowners with local contractors, to follow up on inquiries, to improve the service. On a site that sells its leads, also: to share or sell the request, and to let whoever receives it market to the homeowner
+4. **Who data is shared with:** Local contractors who can take the request (call them licensed only on a rented site), third-party service providers (Cloudflare for hosting, Call Rail for call tracking, etc.), and on a site that sells its leads, the lead buyer by name
 5. **Data retention:** Reasonable retention period, typically 5+ years for TCPA defensibility on consent records
 6. **User rights:** Right to opt out, right to request data deletion (CCPA/CPRA if applicable), right to access their data
 7. **Contact info for privacy requests:** A real email address that's monitored
@@ -507,7 +515,7 @@ These aren't code but are operator responsibilities on every site:
 
 Whoever answers the site's phone number must identify the call correctly:
 - Opening line: "[SITE_BRAND], how can I help?"
-- If asked whether the answerer is a contractor: "We're a marketing service that connects homeowners with licensed [SERVICE] contractors. I can help schedule your free inspection."
+- If asked whether the answerer is a contractor: "We're a marketing service that connects homeowners with independent [SERVICE] contractors. I can take down your project, and a local [NICHE] business will reach out." On a rented site you may say "I can help schedule your free inspection."
 - Never claim to be a contractor or to perform the work directly.
 
 ### Call recording and consent
@@ -551,9 +559,9 @@ Use this checklist before launching any new site. Every item must pass before th
 **Site content:**
 - [ ] NO header disclosure strip (retired 2026-08-23). Instead: the footer disclaimer renders on every page and contains the phrase "not a licensed contractor"
 - [ ] Footer disclaimer on every page with correct entity and service references
-- [ ] `data-nosnippet` on the wrapper of both disclosure blocks (check the built HTML, not the source). Under the 2026-08-07 exception there is no header strip, so this is the footer disclaimer alone
+- [ ] `data-nosnippet` on the wrapper of the footer disclaimer (check the built HTML, not the source)
 - [ ] Every page has its own meta description, leading with the service and the local specifics, not the matching pitch
-- [ ] All body copy uses neutral "a licensed contractor" language, no first-person work claims
+- [ ] All body copy uses neutral "a contractor" or "a local contractor" language, no first-person work claims
 - [ ] No "vetted," "our network," "pre-screened," or similar claim-language
 - [ ] No fake testimonials, named customer reviews, or invented case studies
 - [ ] No fake team members or stock-photo bios
@@ -563,7 +571,7 @@ Use this checklist before launching any new site. Every item must pass before th
 - [ ] Any figure published under the verified-figure exception has a dated operator approval naming the program, was read at the administering body's own page, shows its verification date to the reader, sits in one owner file, carries a complete `compass-approved-figures` block, and was verified within 180 days
 
 **Forms:**
-- [ ] The site is one kind everywhere: it sells its leads, or it is rented. Consent, routing line, /privacy, /terms, /about and how-we-make-money all agree
+- [ ] The site is one kind everywhere: it sells its leads, or it is rented. Consent, routing line, footer, /privacy, /terms, /about and how-we-make-money all agree
 - [ ] TCPA consent language above submit button, naming the site brand and not Compass Camper LLC, in the template for that kind of site
 - [ ] A real consent checkbox: required, not pre-checked, label 14px or larger at 4.5:1 or better
 - [ ] Hidden `consent_text` field, built from the same constant as the label, matching it word for word
@@ -582,7 +590,7 @@ Use this checklist before launching any new site. Every item must pass before th
 **Legal pages:**
 - [ ] /privacy exists with required disclosures
 - [ ] /terms exists with required clauses
-- [ ] On a site that sells its leads: the three privacy paragraphs and the terms paragraph are there word for word, and nothing on the site says information is not sold, that it is not a lead list, or that only one company gets the request
+- [ ] On a site that sells its leads: the three privacy paragraphs and the terms paragraph are there word for word, and nothing on the site says information is not sold, that it is not a lead list, that only one company gets the request, or that whoever calls or does the job is licensed, certified or insured
 - [ ] Both link from footer on every page
 
 **Off-site:**
@@ -600,7 +608,6 @@ Use this checklist before launching any new site. Every item must pass before th
 
 - [ ] TrustedForm or Jornaya integrated on all forms
 - [ ] Consent records retention plan (5+ years)
-- [ ] STOP keyword handling for SMS
 
 ---
 
@@ -619,7 +626,7 @@ This document reflects general best-practice principles for marketing/lead-gen b
 
 ## When to Layer in Tenant Activation Changes
 
-Once a contractor is signed and an exclusive partnership agreement is executed, apply the standardized changes documented in TENANT_ACTIVATION_PLAYBOOK.md.
+Once a contractor is signed and an exclusive partnership agreement is executed, apply the standardized changes documented in TENANT_ACTIVATION.md.
 
 That playbook covers:
 - What language can now be added ("our partner contractor")

@@ -9,7 +9,7 @@ Re-skin an existing Compass site's LOOK without touching its content, SEO, or co
 - Branch, commit, push, open a PR, and merge it once its checks pass. Never deploy by hand: no Wrangler, no Direct Upload. GitHub auto-build to Cloudflare Pages is the only deploy path.
 - No em dashes (U+2014) anywhere: copy, code comments, commit messages, alt text.
 - Re-skin the visual layer, which includes the layout and composition. Recompose sections freely; that is the point of a redesign, not just a recolor. Do not change the copy claims, the schema, the disclosures, the URL structure, or the internal linking. If a re-skin would touch any of those, stop and ask.
-- The compliance-mandated header disclosure strip has fixed styling in COMPLIANCE_STANDARDS.md (its classes, size, and single-line placement). It survives the re-skin verbatim; adjust only what is needed to keep it readable against a new background, and confirm it against COMPLIANCE_STANDARDS.md before you finish.
+- The footer disclaimer survives the re-skin word for word, on every page, inside its `data-nosnippet` wrapper. There is no header disclosure strip (retired 2026-08-23), so do not add one.
 
 ## Read first (live, at run time)
 

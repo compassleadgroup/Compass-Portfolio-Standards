@@ -28,9 +28,9 @@ Nothing outside this table ships on a pre-tenant site.
 
 ## The description rule
 
-ProfessionalService and Service descriptions must say the business connects homeowners with licensed contractors. They must never say or imply the business performs the work.
+ProfessionalService and Service descriptions must say the business connects homeowners with independent local contractors. They must never say or imply the business performs the work. On a site that sells its leads they never call those contractors licensed, certified or insured (COMPLIANCE_STANDARDS.md, "What a site that sells its leads may not say").
 
-Correct: "Free matching of homeowners with licensed foundation repair contractors in Tulsa."
+Correct: "A marketing service that connects Tulsa homeowners with independent foundation repair contractors."
 
 Wrong: "Foundation repair services in Tulsa" (implies the brand performs the work).
 

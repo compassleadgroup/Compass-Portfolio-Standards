@@ -2,6 +2,20 @@
 
 Every standards change, dated. Newest first.
 
+## 2026-12-29 (footer): a site that sells its leads promises no licensed, certified or insured contractor
+
+Follow-up to the change below. Once a site sells its leads we do not know which business will call, so "connects homeowners with independent, licensed roofing contractors" is a promise nobody can keep. It sat in the footer of every page.
+
+**Two footer templates now**, one for a site that sells its leads (the default) and one for a rented site. The first drops "licensed" and the offer of license numbers. **Both keep "is not a licensed contractor", which is the phrase the state advertising laws turn on.** Neither calls Compass Camper LLC "a licensed marketing company" any more: it is registered in Oregon, and there is no such license.
+
+**The same word comes out wherever the sentence is about the site**: taglines, the line above a form on the editorial sites, search descriptions, buttons, and above all the FAQ answer to "Who does the work?". Legal facts and hiring advice keep it.
+
+**The other rule files now say the same.** BUILD_PLAYBOOK.md no longer carries its own footer text, in Section 11 or in the tenant section. SCHEMA_WHITELIST.md, FORBIDDEN_LANGUAGE.md, VOICE.md, TENANT_ACTIVATION.md, the "Allowed language" list, the phone script, the commands and the CLAUDE.md template used to ask for "licensed contractors" or "Licensed and Insured", which the new rules below reject.
+
+**Leftovers of the header strip are gone from the active files.** It was retired on 2026-08-23, but the audit, new-site, new-page and re-skin commands and the tenant checklists still asked for it. The automatic reviewers on three site repos had copied the old rule, and one of them blocked this change on Tulsa Foundation Experts for having no strip. Their rules were corrected the same day.
+
+**Enforcement.** Two new hard-fail rules, `credential-promised` and `old-money-line`, only on a site that names a lead buyer. `license-numbers-offered` now also catches "credentials are available on request". The first rules missed common wordings ("your request goes to a licensed contractor", "we do not rent, trade, or sell your information", any "don't" typed with a curly apostrophe) and rejected true lines ("once you opt out, we will not sell your information again"), so all of them were rewritten and tested: no false alarm on 168,834 sentences from the 58 finished sites, and 1,230 of the old false sentences caught, up from 831. The spelling check no longer rejects "immunocompromised".
+
 ## 2026-12-29 (forms and legal pages): sites sell their leads by default, and every lead saves its consent wording
 
 Operator instruction: "lets just put the buyer as either oncore leads, or be vague and say a local business (specific niche of the site) would reach out... Update the compliance rules and forms, privacy pages and saved records."

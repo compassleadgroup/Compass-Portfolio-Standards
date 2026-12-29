@@ -166,7 +166,7 @@ const AMERICAN_ISE = new Set([
   "bruise", "chastise", "circumcise", "comprise", "compromise", "concise",
   "cruise", "demise", "despise", "devise", "disenfranchise", "disguise",
   "enfranchise", "enterprise", "excise", "exercise", "exorcise", "expertise",
-  "franchise", "fundraise", "guise", "imprecise", "improvise", "incise",
+  "franchise", "fundraise", "guise", "immunocompromise", "imprecise", "improvise", "incise",
   "likewise", "malaise", "merchandise", "misadvise", "mortise", "noise",
   "overpromise", "paradise", "poise", "praise", "precise", "premise", "prise",
   "promise", "raise", "reprise", "revise", "rise", "sunrise", "supervise",
@@ -446,34 +446,46 @@ const REQUIRED = [
 // these sentences across lines. COMPLIANCE_STANDARDS.md, "What a site that sells its
 // leads may not say". Changing buyer means changing LEAD_BUYER here and the templates there.
 const LEAD_BUYER = /\bOnCore\s+Leads\b/;
-const NOT = "(?:do(?:es)?\\s+not|don't|doesn't|will\\s+not|won't|never)";
+const NOT = "(?:do(?:es)?\\s+not|(?:don|doesn|won)(?:'|\\u2019|&apos;|&#39;|&rsquo;)t|will\\s+not|never)";
 const COMPANY = "(?:contractors?|builders?|installers?|professionals?|pros?|specialists?|compan(?:y|ies)|businesses|callers)";
+const CREDENTIAL = "(?:[\\w.-]+[- ])?(?:licensed|certified|credentialed|insured|bonded)\\b[^.!?<>{}]{0,60}?\\b(?:contractors?|roofers?|builders?|installers?|professionals?|pros?|specialists?|inspectors?|technicians?|compan(?:y|ies)|businesses)";
 const GAP = "[^.!?<>{}]";   // stay inside one sentence and out of the markup
 const SALE_RULES = [
   { id: "sale-denied",
     re: new RegExp(
-      `\\b${NOT}\\s+(?:\\w+\\s+){0,3}?(?:re)?sell\\b${GAP}{0,40}\\b(?:information|data|details|requests?|inquir(?:y|ies)|names?|numbers?|leads?)\\b` +
+      `(?<!\\b(?:once|after|if|when)\\s+you\\s+(?:opt|ask|tell|unsubscribe)\\b${GAP}{0,60})(?:(?<=[\\w}]\\s+)${NOT}|\\bdoes(?:\\s+not|n't))\\s+(?:\\w+,?\\s+){0,4}?(?:re)?sell\\b(?:,?\\s+(?:or\\s+)?(?:rent|share|trade)\\b){0,2}[^.!?<>{},;]{0,40}\\b(?:information|info|data|details|requests?|inquir(?:y|ies)|names?|numbers?|leads?)\\b` +
       `|\\b${NOT}\\s+(?:\\w+\\s+){0,3}?(?:re)?sell\\s+(?:it|them)\\s+to\\b` +
       `|\\b(?:information|data|details|requests?|inquir(?:y|ies)|names?|numbers?|it|they)\\b[^.!?<>{}()]{0,30}\\b(?:not|never)\\s+(?:be\\s+)?(?:re)?sold\\b` +
       `|\\bnot\\s+(?:re)?sold\\s+to\\b|\\bnothing\\s+is\\s+(?:re)?sold\\b|\\bno\\s+selling\\b${GAP}{0,30}\\b(?:data|information|details)\\b` +
-      `|\\b${NOT}\\s+share\\s+(?:it|them|(?:your|this|that|any|personal)\\s+(?:\\w+\\s+){0,2}?(?:information|data|details|request))\\s+(?:beyond|with\\s+(?:any|anyone|data|other|third|unrelated|parties|advertisers))\\b`, "gi"),
+      `|\\binformation\\s+is\\s+only\\s+shared\\s+with\\b|(?<=\\w\\s+)${NOT}\\s+share\\s+(?:it|them|(?:your|this|that|any|personal)\\s+(?:\\w+\\s+){0,2}?(?:information|info|data|details|request|number|email))\\s+(?:beyond|with\\s+(?:any|anyone|data|other|third|unrelated|parties|advertisers))\\b`, "gi"),
     msg: "Says information is not sold or shared, on a site that names a lead buyer. That is false. Delete it; /privacy carries the sharing paragraph instead." },
   { id: "lead-list-denied",
-    re: new RegExp(`\\b(?:not|never|no|nor)\\s+(?:\\w+\\s+){0,6}?(?:lead|call|calling|marketing)\\s+(?:lists?|exchanges?|brokers?|auctions?|marketplaces?)\\b`, "gi"),
+    re: new RegExp(`\\b(?!not\\s+call\\s+lists?\\b)(?:not|never|no|nor)\\s+(?:\\w+\\s+){0,6}?(?:lead|call|calling|marketing)\\s+(?:lists?|exchanges?|brokers?|auctions?|marketplaces?)\\b`, "gi"),
     msg: "Says the request does not go to a lead or call list, on a site that names a lead buyer. That is false. Say 'A local [NICHE] business will reach out about your project.'" },
   { id: "one-company-promise",
     re: new RegExp(
       `\\bone\\s+(?:request|inquiry|form)\\b,?\\s+(?:and\\s+)?(?:goes\\s+to\\s+|reaches\\s+)?one\\s+(?:\\w+[\\s-]+){0,4}?${COMPANY}\\b` +
       `|\\bone\\s+(?:\\w+[\\s-]+){0,4}?${COMPANY}\\b${GAP}{0,30}?,?\\s+(?:and\\s+)?(?:(?:not|never)\\s+(?:to\\s+)?(?:a\\s+)?(?:list|pool|several|multiple|three|four|five|six|ten)|rather\\s+than\\s+(?:several|multiple|a\\s+list))\\b` +
-      `|\\b(?:not|never)\\s+(?:\\w+\\s+){0,4}?(?:to\\s+|by\\s+)?(?:several|multiple|three|four|five|six|ten|more\\s+than\\s+one)\\s+(?:\\w+\\s+){0,2}?${COMPANY}\\b` +
+      `|\\b(?:not|never)\\s+(?:\\w+\\s+){0,4}?(?:to|by|from|with)\\s+(?:several|multiple|three|four|five|six|ten|more\\s+than\\s+one)\\s+(?:\\w+\\s+){0,2}?${COMPANY}\\b` +
       `|\\b(?:bidding|calling)\\s+pool\\b`, "gi"),
     msg: "Promises only one company gets the request, on a site that names a lead buyer. We do not control that. Say 'A local [NICHE] business will reach out about your project.'" },
   { id: "straight-to-contractor",
-    re: new RegExp(`\\b(?:requests?|details|information|inquir(?:y|ies)|form|name|it)\\s+(?:is\\s+|gets\\s+)?(?:goes|going|sent|routed|reaches)\\s+(?:straight|directly|right)\\s+(?:to\\s+)?(?:a|an|one|your|the)\\b${GAP}{0,80}?\\b${COMPANY}\\b`, "gi"),
+    re: new RegExp(`\\byour\\s+(?:request|details|information|inquiry)\\s+(?:(?:is|are)\\s+)?(?:go|goes|sent|routed|forwarded|passed|reaches|on\\s+its\\s+way)\\s+(?:to\\s+)?(?:an?|one)\\b${GAP}{0,80}?\\b${COMPANY}\\b|\\b(?:request|details|information|it)\\s+(?:to|with)\\s+one\\s+(?:\\w+[\\s-]+){0,4}?${COMPANY}\\b|\\b(?:requests?|details|information|inquir(?:y|ies)|(?:form|name|it)(?=\\s+(?:is\\s+|gets\\s+)?\\w+\\s+\\w+\\s+(?:to\\s+)?(?:an?|one)\\b))\\s+(?:is\\s+|gets\\s+)?(?:goes|going|sent|routed|reaches)\\s+(?:straight|directly|right)\\s+(?:to\\s+)?(?:a|an|one|your|the)\\b${GAP}{0,80}?\\b${COMPANY}\\b`, "gi"),
     msg: "Says the request goes straight to a contractor, on a site that names a lead buyer. Say 'A local [NICHE] business will reach out about your project.'" },
+  { id: "old-money-line",
+    re: /\bpaid\s+a\s+referral\s+fee\s+by\s+the\b|\bfee\b[^.!?<>{}]{0,30}\bnever\s+(?:raises|increases|changes)\s+(?:your|the)\s+price\b|\ba\s+licensed\s+marketing\b/gi,
+    msg: "Old money or footer wording, on a site that names a lead buyer. We are paid by the company that receives the request, we cannot speak for what anyone charges, and there is no license for a marketing company. Use the templates in COMPLIANCE_STANDARDS.md." },
   { id: "license-numbers-offered",
-    re: /\blicense\s+numbers\s+(?:are\s+)?available\s+(?:up)?on\s+request\b/gi,
-    msg: "Offers contractor license numbers, on a site that names a lead buyer. We do not know who will call, so we have none to give. Drop the sentence and keep the rest of the footer." },
+    re: /\b(?:license\s+numbers|credentials)\s+(?:are\s+)?available\s+(?:up)?on\s+request\b/gi,
+    msg: "Offers contractor license numbers or credentials, on a site that names a lead buyer. We do not know who will call, so we have none to give. Drop the sentence and use the footer template for a site that sells its leads." },
+  { id: "credential-promised",
+    re: new RegExp(
+      `(?<!\\bpromise\\s+to\\s+)\\bconnect(?:s|ed|ing)?\\s+(?!to\\b)(?:${GAP}|\\$?\\{[^{}]*\\}){0,90}?\\bwith\\s+(?:an?\\s+)?(?:(?:independent|local|nearby),?\\s+){0,3}${CREDENTIAL}\\b` +
+      `|\\bconnect(?:s|ed|ing)?\\s+${GAP}{0,90}?\\bwith\\s+(?:an?\\s+)?(?:independent|local),?\\s+(?:[\\w-]+\\s+){0,5}?${COMPANY}\\s+(?:licensed|certified|registered|insured)\\b` +
+      `|\\bperformed\\s+by\\s+(?:an?\\s+|those\\s+)?independent(?!${GAP}{0,60}\\binspectors?\\b),?\\s+(?:local,?\\s+)?${CREDENTIAL}\\b` +
+      `|\\bfree,?\\s+(?:[\\w-]+,?\\s+){0,6}?(?:quotes?|estimates?|inspections?)\\s+(?:from|by|with)\\s+(?:an?\\s+)?(?:(?:independent|local),?\\s+){0,2}${CREDENTIAL}\\b(?!${GAP}{0,60}\\b(?:before\\s+you|verify|compare|check)\\b)` +
+      `|\\b${CREDENTIAL}\\s+(?:\\w+\\s+){0,6}?(?:will\\s+(?:call|contact)\\s+you|will\\s+reach\\s+out|(?:calls|contacts)\\s+you)\\b`, "gi"),
+    msg: "Promises a licensed, certified or insured contractor, on a site that names a lead buyer. We do not know who will call. Drop the word and keep the sentence." },
 ];
 // Presence, over the whole scanned set. Hard fail: a site that names a buyer and lacks any
 // of these is collecting a consent it cannot prove or a sale it does not disclose.
